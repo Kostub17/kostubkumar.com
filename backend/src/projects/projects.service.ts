@@ -13,7 +13,7 @@ export class ProjectsService {
       github: 'https://github.com/Kostub17/Pair-Trading-Algorithm',
       demo: null,
       highlights: [
-        'Mean reversion strategy Compatibility',
+        'Pairs Trading Strategy Compatibility',
         'Statistical analysis capabilities ',
         'Backtesting framework',
       ],

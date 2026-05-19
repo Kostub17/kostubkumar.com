@@ -1,9 +1,81 @@
 import { Link } from 'react-router';
+import { Code, Wrench, Cloud, Database, Zap, Trophy, Target } from 'lucide-react';
 import { ArrowRight, Github, Linkedin, Mail, Sparkles, Phone, MapPin, Instagram } from 'lucide-react';
+import {
+  Atom, FileCode, Braces, FileType, Wind, Layers,
+  Server, Network, Share2, Leaf,
+  GitBranch, Container, Workflow, TestTube, Package, Terminal,
+  Triangle, Flame, Globe,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { TypeAnimation } from 'react-type-animation';
+import { useState } from 'react';
+
+
+
 
 export default function Home() {
+
+  const [activeCategory, setActiveCategory] = useState(0);
+
+
+  
+
+const skillCategories = [
+    {
+      title: 'Frontend Development',
+      icon: Code,
+      color: 'emerald',
+      skills: [
+        { name: 'React', icon: Atom },
+        { name: 'TypeScript', icon: FileType },
+        { name: 'JavaScript', icon: Braces },
+        { name: 'HTML/CSS', icon: FileCode },
+        { name: 'Tailwind CSS', icon: Wind },
+        { name: 'Next.js', icon: Layers },
+      ],
+    },
+    {
+      title: 'Backend Development',
+      icon: Database,
+      color: 'cyan',
+      skills: [
+        { name: 'Node.js', icon: Server },
+        { name: 'Express', icon: Server },
+        { name: 'PostgreSQL', icon: Database },
+        { name: 'MongoDB', icon: Leaf },
+        { name: 'REST APIs', icon: Network },
+        { name: 'GraphQL', icon: Share2 },
+      ],
+    },
+    {
+      title: 'Tools & Technologies',
+      icon: Wrench,
+      color: 'emerald',
+      skills: [
+        { name: 'Git & GitHub', icon: GitBranch },
+        { name: 'Docker', icon: Container },
+        { name: 'CI/CD', icon: Workflow },
+        { name: 'Jest', icon: TestTube },
+        { name: 'Webpack', icon: Package },
+        { name: 'VS Code', icon: Terminal },
+      ],
+    },
+    {
+      title: 'Cloud & Deployment',
+      icon: Cloud,
+      color: 'cyan',
+      skills: [
+        { name: 'AWS', icon: Cloud },
+        { name: 'Vercel', icon: Triangle },
+        { name: 'Firebase', icon: Flame },
+        { name: 'Netlify', icon: Cloud },
+        { name: 'Linux', icon: Terminal },
+        { name: 'Nginx', icon: Globe },
+      ],
+    },
+  ];
+
 
   return (
     <div className="min-h-[calc(100vh-8rem)] flex flex-col items-center bg-black relative overflow-hidden">
@@ -127,6 +199,8 @@ export default function Home() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 w-full">
+
+        {/* About Me Section */}
         <div>
           <motion.h2
             className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-6"
@@ -158,6 +232,69 @@ export default function Home() {
               or community, I'm always looking for ways to create something worth being proud of.
               
             </p>
+          </motion.div>
+        </div>
+
+        {/* Skills Section */}
+        <div>
+          <motion.h2
+            className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            Skills
+          </motion.h2>
+
+          <div className="flex flex-wrap gap-3 mb-8">
+          {skillCategories.map((category, index) => {
+            const Icon = category.icon;
+            return (
+              <button
+                key={index}
+                onClick={() => setActiveCategory(index)}
+                className={`flex items-center gap-2 px-6 py-3 rounded-lg border transition-all ${
+                  activeCategory === index
+                    ? 'bg-gray-700 border-gray-600 text-white'
+                    : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:border-neutral-700'
+                }`}
+              >
+                <Icon size={18} />
+                <span>{category.title}</span>
+              </button>
+            );
+          })}
+          </div>
+
+          {/* Active Category Skills */}
+          <motion.div
+            key={activeCategory}
+            className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              {skillCategories[activeCategory].skills.map((skill, i) => {
+                const SkillIcon = skill.icon;
+                return (
+                  <motion.div
+                    key={i}
+                    className="group flex flex-col items-center justify-center gap-3 bg-neutral-950 border border-neutral-800 rounded-xl p-5 hover:border-gray-600 hover:bg-neutral-900 transition-all cursor-default"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: i * 0.05 }}
+                  >
+                    <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 group-hover:bg-neutral-800 group-hover:border-neutral-700 transition-all">
+                      <SkillIcon size={28} className="text-neutral-300 group-hover:text-white transition-colors" />
+                    </div>
+                    <span className="text-sm font-medium text-neutral-200 text-center">
+                      {skill.name}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </div>
           </motion.div>
         </div>
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { RouterProvider } from 'react-router';
 import { AnimatePresence } from 'framer-motion';
 import { router } from './routes';
-import Splash from './components/Splash.tsx';
+import Splash from './components/splash.tsx';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
