@@ -22,7 +22,6 @@ export default function Root() {
     { path: '/experience', label: 'Experience' },
     { path: '/education', label: 'Education' },
     { path: '/projects', label: 'Projects' },
-    { path: '/skills', label: 'Skills' },
     { path: '/interests', label: 'Interests' },
     { path: '/contact', label: 'Contact' },
   ];

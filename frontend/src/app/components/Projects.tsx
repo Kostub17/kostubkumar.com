@@ -68,6 +68,33 @@ export default function Projects() {
           A showcase of my recent work and side projects
         </motion.p>
 
+        {/* Stats section if needed
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          {[
+            { icon: Code, label: 'Languages', value: '12+' },
+            { icon: Zap, label: 'Frameworks', value: '20+' },
+            { icon: Trophy, label: 'Certifications', value: '8' },
+            { icon: Target, label: 'Proficiency', value: '92%' },
+          ].map((stat, index) => {
+            const Icon = stat.icon;
+            return (
+              <div
+                key={index}
+                className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center hover:border-neutral-700 transition-all"
+              >
+                <Icon className="text-neutral-400 mx-auto mb-2" size={24} />
+                <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                <div className="text-xs text-neutral-400">{stat.label}</div>
+              </div>
+            );
+          })}
+        </motion.div>*/}
+
         <div className="grid md:grid-cols-2 gap-8">
           {loading ? (
             <div className="col-span-full text-center py-12">
