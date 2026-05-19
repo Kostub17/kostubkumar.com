@@ -5,7 +5,7 @@ import Resume from './components/Resume';
 import Experience from './components/Experience';
 import Education from './components/Education';
 import Projects from './components/Projects';
-import Interests from './components/Interests';
+import SideQuests from './components/SideQuests';
 import Contact from './components/Contact';
 import NotFound from './components/NotFound';
 
@@ -19,7 +19,7 @@ export const router = createBrowserRouter([
       { path: 'experience', Component: Experience },
       { path: 'education', Component: Education },
       { path: 'projects', Component: Projects },
-      { path: 'interests', Component: Interests },
+      { path: 'side-quests', Component: SideQuests },
       { path: 'contact', Component: Contact },
       { path: '*', Component: NotFound },
     ],
