@@ -16,34 +16,34 @@ interface SideQuest {
 
 const sideQuests: SideQuest[] = [
   {
-    slug: 'hoops',
-    title: 'Pickup basketball',
+    slug: 'Basketball',
+    title: 'Professional Pickup basketball Enjoyer',
     status: 'ONGOING',
-    started: '2017',
+    started: '2017- Now',
     description:
-      'Runs at the Marino Center most weeks. Working on a reliable corner three.',
+      'Runs at the Marino (Northeastern Gym) all the time. Always down to shoot around and play some games.',
     image: 'https://as2.ftcdn.net/v2/jpg/05/74/25/13/1000_F_574251350_23iR88JTtQbUldUkWBlaY5JLhMUq1hwG.jpg',
     tags: ['sport', 'team'],
     rewards: [],
   },
   {
-    slug: 'gym_consistency',
-    title: 'Lift 4x/week, every week',
+    slug: 'Weightlifting',
+    title: 'Lifting 4x/week',
     status: 'ACTIVE',
-    started: '2022',
+    started: '2022 - Now',
     description:
-      'Push/pull/legs split. Tracking PRs on squat, bench, and deadlift in a personal log.',
+      'Trying to stay consistent with my workout routine. Using my own custom split, Push/Pull/Shoulders+Forearms/Legs+core.',
     image: 'https://th.bing.com/th/id/OIP.w1x1hZZBMz3RwiCxXwn0EwHaE8?w=264&h=180&c=7&r=0&o=7&pid=1.7&rm=3',
     tags: ['strength', 'health'],
     rewards: ['100+ week streak'],
   },
   {
     slug: 'utsav',
-    title: 'Build with UTSAV',
+    title: 'UTSAV PAAC Rep',
     status: 'ONGOING',
     started: '2024',
     description:
-      "Helping run Northeastern's South Asian cultural club — events, performances, community.",
+      "Representing UTSAV (Northeastern's South Asian cultural organization) at PAAC (Pan-Asian American Council).",
     image: 'https://th.bing.com/th/id/OIP.8YiQVDiTAeYshmklfHJsKQAAAA?w=132&h=150&c=7&r=0&o=7&pid=1.7&rm=3',
     tags: ['community', 'culture'],
     rewards: ['Showcase performer'],
@@ -54,7 +54,7 @@ const sideQuests: SideQuest[] = [
     status: 'IN_PROGRESS',
     started: '2018',
     description:
-      'Pursuing Trinity College grade exams; goal is to comp and lead in any jam by ear.',
+      'Trying to learn new songs. Let me know if you have any recommendations! Passed grade 6 acoustic guitar exam from Trinity College London.',
     image: 'https://images.pexels.com/photos/8199237/pexels-photo-8199237.jpeg?cs=srgb&dl=pexels-jeffrey-jeremiah-8199237.jpg&fm=jpg',
     tags: ['music', 'long-term'],
     rewards: ['Taught 10+ students', 'Trinity Grade 5'],
@@ -65,18 +65,18 @@ const sideQuests: SideQuest[] = [
     status: 'ACTIVE',
     started: '2021',
     description:
-      'Weekly singles + club ladder. Focused on second-serve consistency and net game.',
+      'Played in my High School Team. Trying to play as much as I can for fun.',
     image: 'https://th.bing.com/th/id/OIP.vF1o9YvVebvVCjn6Hi7OEQHaFm?w=255&h=193&c=7&r=0&o=7&pid=1.7&rm=3',
     tags: ['sport', 'cardio'],
     rewards: ['Intramural finalist'],
   },
   {
-    slug: 'boxing_basics',
-    title: 'Boxing fundamentals',
+    slug: 'Karate',
+    title: 'Karate Champion',
     status: 'IN_PROGRESS',
-    started: '2024',
+    started: '2011 - 2014, 2021 - Now',
     description:
-      'Heavy-bag work + footwork drills. Goal: a clean 1-2-slip-2 combo at speed.',
+      'Black belt in Karate focusing on Taekwondo, Tongsudo, and Jiu Jitsu. Have some gold medals from local tournaments.',
     image: 'https://th.bing.com/th/id/OIP.krdRtLu3sMbH5i4407b2HwHaE7?w=252&h=180&c=7&r=0&o=7&pid=1.7&rm=3',
     tags: ['sport', 'discipline'],
     rewards: [],
