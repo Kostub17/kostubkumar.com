@@ -81,7 +81,7 @@ export default function Experience() {
         {/* Timeline */}
         <div className="relative">
           {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-600 via-cyan-600 to-emerald-600"></div>
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800"></div>
 
           <div className="space-y-12">
             {work_experiences.map((exp, index) => (
@@ -93,22 +93,22 @@ export default function Experience() {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-6 top-0 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-600 to-cyan-600 border-4 border-black"></div>
+                <div className="absolute left-0 md:left-6 top-0 w-5 h-5 rounded-full bg-white border-4 border-black"></div>
 
                 <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-neutral-700 transition-all">
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
                       <div>
                         <div className="flex items-center gap-3 mb-2">
-                          <div className="p-2 bg-emerald-950 rounded-lg border border-emerald-800">
-                            <TrendingUp className="text-emerald-400" size={18} />
+                          <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
+                            <TrendingUp className="text-white" size={18} />
                           </div>
                           <h2 className="text-2xl font-semibold text-white">
                             {exp.title}
                           </h2>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 ml-12 text-sm">
-                          <div className="flex items-center gap-2 text-emerald-400">
+                          <div className="flex items-center gap-2 text-neutral-300">
                             <Briefcase size={16} />
                             <span className="font-medium">{exp.company}</span>
                           </div>
@@ -126,7 +126,7 @@ export default function Experience() {
 
                     <div>
                       <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                        <div className="w-1 h-4 bg-gradient-to-b from-emerald-400 to-cyan-400 rounded-full"></div>
+                        <div className="w-1 h-4 bg-white rounded-full"></div>
                         Key Achievements:
                       </h3>
                       <div className="space-y-3">
@@ -138,7 +138,7 @@ export default function Experience() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.2 + i * 0.1 }}
                           >
-                            <span className="text-emerald-400 mt-1">▸</span>
+                            <span className="text-neutral-300 mt-1">▸</span>
                             <span className="text-neutral-400">{achievement}</span>
                           </motion.div>
                         ))}
@@ -164,7 +164,7 @@ export default function Experience() {
         {/* Timeline */}
         <div className="relative">
           {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-600 via-cyan-600 to-emerald-600"></div>
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800"></div>
 
           <div className="space-y-12">
             {other_experiences.map((exp, index) => (
@@ -176,22 +176,22 @@ export default function Experience() {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-6 top-0 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-600 to-cyan-600 border-4 border-black"></div>
+                <div className="absolute left-0 md:left-6 top-0 w-5 h-5 rounded-full bg-white border-4 border-black"></div>
 
                 <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-neutral-700 transition-all">
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
                       <div>
                         <div className="flex items-center gap-3 mb-2">
-                          <div className="p-2 bg-emerald-950 rounded-lg border border-emerald-800">
-                            <TrendingUp className="text-emerald-400" size={18} />
+                          <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
+                            <TrendingUp className="text-white" size={18} />
                           </div>
                           <h2 className="text-2xl font-semibold text-white">
                             {exp.title}
                           </h2>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 ml-12 text-sm">
-                          <div className="flex items-center gap-2 text-emerald-400">
+                          <div className="flex items-center gap-2 text-neutral-300">
                             <Briefcase size={16} />
                             <span className="font-medium">{exp.company}</span>
                           </div>
@@ -209,7 +209,7 @@ export default function Experience() {
 
                     <div>
                       <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                        <div className="w-1 h-4 bg-gradient-to-b from-emerald-400 to-cyan-400 rounded-full"></div>
+                        <div className="w-1 h-4 bg-white rounded-full"></div>
                         Key Achievements:
                       </h3>
                       <div className="space-y-3">
@@ -221,7 +221,7 @@ export default function Experience() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.2 + i * 0.1 }}
                           >
-                            <span className="text-emerald-400 mt-1">▸</span>
+                            <span className="text-neutral-300 mt-1">▸</span>
                             <span className="text-neutral-400">{achievement}</span>
                           </motion.div>
                         ))}

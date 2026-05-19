@@ -190,7 +190,7 @@ export default function Contact() {
           >
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
               <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <div className="w-1 h-5 bg-emerald-400 rounded-full"></div>
+                <div className="w-1 h-5 bg-white rounded-full"></div>
                 Contact Information
               </h2>
               <div className="space-y-4">
@@ -249,7 +249,7 @@ export default function Contact() {
 
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
               <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <div className="w-1 h-5 bg-emerald-400 rounded-full"></div>
+                <div className="w-1 h-5 bg-white rounded-full"></div>
                 Connect With Me
               </h2>
               <div className="space-y-3">
@@ -257,7 +257,7 @@ export default function Contact() {
                   href="https://github.com/Kostub17/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-900 border border-neutral-800 rounded-lg hover:border-gray-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:border-neutral-600 transition-all"
                 >
                   <Github className="text-neutral-400" size={24} />
                   <span className="text-white">GitHub</span>

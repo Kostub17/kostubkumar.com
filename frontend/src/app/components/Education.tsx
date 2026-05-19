@@ -170,14 +170,14 @@ export default function Education() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="p-3 bg-gradient-to-br from-emerald-950 to-emerald-900 rounded-xl border border-emerald-800">
-              <GraduationCap className="text-emerald-400" size={24} />
+            <div className="p-3 bg-gradient-to-br from-gray-950 to-gray-900 rounded-xl border border-gray-800">
+              <GraduationCap className="text-white" size={24} />
             </div>
             Academic Degrees
           </motion.h2>
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute left-0 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-600 via-cyan-600 to-emerald-600"></div>
+            <div className="absolute left-0 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800"></div>
 
             <div className="space-y-8">
               {education.map((edu, index) => (
@@ -189,26 +189,26 @@ export default function Education() {
                   transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
                 >
                   {/* Timeline Dot */}
-                  <div className="absolute left-0 md:left-4 top-0 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-600 to-cyan-600 border-4 border-black"></div>
+                  <div className="absolute left-0 md:left-4 top-0 w-5 h-5 rounded-full bg-white border-4 border-black"></div>
 
                   <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-neutral-700 transition-all">
                     <div>
                       <div className="flex items-start justify-between mb-4">
                         <div>
                           <h3 className="text-2xl font-semibold text-white mb-2 flex items-center gap-2">
-                            <Medal className="text-emerald-400" size={20} />
+                            <span className="inline-flex p-1.5 bg-gradient-to-br from-gray-950 to-gray-900 rounded-md border border-gray-800"><Medal className="text-white" size={16} /></span>
                             {edu.institution}
                           </h3>
                           <div className="flex flex-wrap gap-4 text-sm">
-                            <span className="font-medium text-emerald-400">
+                            <span className="font-medium text-neutral-300">
                               {edu.degree}
                             </span>
                             <span className="text-neutral-500">•</span>
                             <span className="text-neutral-500">{edu.period}</span>
                           </div>
                         </div>
-                        <div className="px-4 py-2 bg-emerald-950 border border-emerald-800 rounded-lg">
-                          <div className="text-xs text-emerald-400 mb-1">GPA</div>
+                        <div className="px-4 py-2 bg-neutral-900 border border-neutral-700 rounded-lg">
+                          <div className="text-xs text-neutral-300 mb-1">GPA</div>
                           <div className="text-lg font-bold text-white">{edu.gpa}</div>
                         </div>
                       </div>
@@ -219,14 +219,14 @@ export default function Education() {
 
                       <div>
                         <h4 className="font-semibold text-white mb-3 flex items-center gap-2">
-                          <BookOpen size={18} className="text-cyan-400" />
+                          <span className="inline-flex p-1.5 bg-gradient-to-br from-gray-950 to-gray-900 rounded-md border border-gray-800"><BookOpen className="text-white" size={16} /></span>
                           Relevant Coursework:
                         </h4>
                         <div className="flex flex-wrap gap-2">
                           {edu.coursework.map((course, i) => (
                             <motion.span
                               key={i}
-                              className="px-3 py-1 bg-neutral-900 border border-neutral-800 text-neutral-300 rounded-full text-sm hover:border-emerald-500 transition-colors"
+                              className="px-3 py-1 bg-neutral-900 border border-neutral-800 text-neutral-300 rounded-full text-sm hover:border-neutral-600 transition-colors"
                               whileHover={{ scale: 1.05 }}
                             >
                               {course}
@@ -249,14 +249,14 @@ export default function Education() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="p-3 bg-gradient-to-br from-emerald-950 to-emerald-900 rounded-xl border border-emerald-800">
-              <GraduationCap className="text-emerald-400" size={24} />
+            <div className="p-3 bg-gradient-to-br from-gray-950 to-gray-900 rounded-xl border border-gray-800">
+              <GraduationCap className="text-white" size={24} />
             </div>
             Other Educational Experiences
           </motion.h2>
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute left-0 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-600 via-cyan-600 to-emerald-600"></div>
+            <div className="absolute left-0 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800"></div>
 
             <div className="space-y-8">
               {other_education.map((edu, index) => (
@@ -268,18 +268,18 @@ export default function Education() {
                   transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
                 >
                   {/* Timeline Dot */}
-                  <div className="absolute left-0 md:left-4 top-0 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-600 to-cyan-600 border-4 border-black"></div>
+                  <div className="absolute left-0 md:left-4 top-0 w-5 h-5 rounded-full bg-white border-4 border-black"></div>
 
                   <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-neutral-700 transition-all">
                     <div>
                       <div className="flex items-start justify-between mb-4">
                         <div>
                           <h3 className="text-2xl font-semibold text-white mb-2 flex items-center gap-2">
-                            <Medal className="text-emerald-400" size={20} />
+                            <span className="inline-flex p-1.5 bg-gradient-to-br from-gray-950 to-gray-900 rounded-md border border-gray-800"><Medal className="text-white" size={16} /></span>
                             {edu.institution}
                           </h3>
                           <div className="flex flex-wrap gap-4 text-sm">
-                            <span className="font-medium text-emerald-400">
+                            <span className="font-medium text-neutral-300">
                               {edu.program}
                             </span>
                             <span className="text-neutral-500">•</span>
@@ -294,14 +294,14 @@ export default function Education() {
 
                       <div>
                         <h4 className="font-semibold text-white mb-3 flex items-center gap-2">
-                          <BookOpen size={18} className="text-cyan-400" />
+                          <span className="inline-flex p-1.5 bg-gradient-to-br from-gray-950 to-gray-900 rounded-md border border-gray-800"><BookOpen className="text-white" size={16} /></span>
                           Relevant Coursework:
                         </h4>
                         <div className="flex flex-wrap gap-2">
                           {edu.skills.map((course, i) => (
                             <motion.span
                               key={i}
-                              className="px-3 py-1 bg-neutral-900 border border-neutral-800 text-neutral-300 rounded-full text-sm hover:border-emerald-500 transition-colors"
+                              className="px-3 py-1 bg-neutral-900 border border-neutral-800 text-neutral-300 rounded-full text-sm hover:border-neutral-600 transition-colors"
                               whileHover={{ scale: 1.05 }}
                             >
                               {course}
@@ -325,8 +325,8 @@ export default function Education() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            <div className="p-3 bg-gradient-to-br from-cyan-950 to-cyan-900 rounded-xl border border-cyan-800">
-              <Award className="text-cyan-400" size={24} />
+            <div className="p-3 bg-gradient-to-br from-gray-950 to-gray-900 rounded-xl border border-gray-800">
+              <Award className="text-white" size={24} />
             </div>
             Certifications
           </motion.h2>
@@ -341,8 +341,8 @@ export default function Education() {
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">
-                    <TrendingUp className="text-cyan-400" size={24} />
-                    <span className="px-2 py-1 bg-cyan-950 border border-cyan-800 rounded text-cyan-400 text-xs">
+                    <TrendingUp className="text-white" size={24} />
+                    <span className="px-2 py-1 bg-neutral-900 border border-neutral-700 rounded text-neutral-300 text-xs">
                       {cert.year}
                     </span>
                   </div>
