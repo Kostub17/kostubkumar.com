@@ -2,9 +2,9 @@ import { motion } from 'motion/react';
 
 export default function About() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-black min-h-screen">
+    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-screen">
       <motion.h1
-        className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-6"
+        className="text-4xl sm:text-5xl font-bold mb-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -22,13 +22,13 @@ export default function About() {
       </motion.p>
 
       <motion.div
-        className="rounded-3xl border border-neutral-800 overflow-hidden bg-neutral-950"
+        className="rounded-3xl border border-neutral-800 overflow-hidden bg-neutral-950 shadow-[0_18px_50px_rgba(56,48,38,.10)]"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
         <iframe
-          src="\resume.pdf"
+          src="/resume.pdf"
           title="Resume"
           className="w-full min-h-[80vh]"
         />
@@ -37,7 +37,7 @@ export default function About() {
       <div className="mt-6 text-sm text-neutral-400">
         <p>
           If the resume does not appear, download it here:{' '}
-          <a href="\resume.pdf" className="text-white underline">
+          <a href="/resume.pdf" className="text-white underline">
             Download Resume
           </a>
         </p>

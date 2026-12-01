@@ -85,33 +85,33 @@ const sideQuests: SideQuest[] = [
 
 const statusStyles: Record<QuestStatus, { badge: string; node: string }> = {
   ACTIVE: {
-    badge: 'text-white border-neutral-600 bg-neutral-800',
-    node: 'bg-white border-white',
+    badge: 'text-white border-[#b75f45] bg-[#b75f45]',
+    node: 'bg-[#b75f45] border-[#b75f45]',
   },
   IN_PROGRESS: {
-    badge: 'text-neutral-200 border-neutral-700 bg-neutral-900',
-    node: 'bg-neutral-300 border-neutral-300',
+    badge: 'text-[#56534b] border-[#d4cdbc] bg-[#eee8dc]',
+    node: 'bg-[#d4cdbc] border-[#d4cdbc]',
   },
   ONGOING: {
-    badge: 'text-neutral-200 border-neutral-700 bg-neutral-900',
-    node: 'bg-neutral-400 border-neutral-400',
+    badge: 'text-[#56534b] border-[#d4cdbc] bg-[#eee8dc]',
+    node: 'bg-[#b75f45] border-[#b75f45]',
   },
   COMPLETE: {
-    badge: 'text-neutral-300 border-neutral-700 bg-neutral-900',
-    node: 'bg-neutral-500 border-neutral-500',
+    badge: 'text-[#56534b] border-[#d4cdbc] bg-[#eee8dc]',
+    node: 'bg-[#aaa294] border-[#aaa294]',
   },
   QUEUED: {
-    badge: 'text-neutral-500 border-neutral-800 bg-neutral-950',
-    node: 'bg-neutral-950 border-neutral-700',
+    badge: 'text-[#777268] border-[#ded7c9] bg-[#f8f5ef]',
+    node: 'bg-[#f8f5ef] border-[#d4cdbc]',
   },
 };
 
 export default function SideQuests() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-black">
+    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-6xl mx-auto">
         <motion.h1
-          className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-2"
+          className="text-4xl sm:text-5xl font-bold mb-2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}

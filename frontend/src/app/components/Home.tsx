@@ -1,413 +1,331 @@
 import { Link } from 'react-router';
-import { Code, Wrench, Cloud, Database, Zap, Trophy, Target } from 'lucide-react';
-import { ArrowRight, Github, Linkedin, Mail, Sparkles, Phone, MapPin, Instagram } from 'lucide-react';
-import {
-  Atom, FileCode, Braces, FileType, Wind, Layers,
-  Server, Network, Share2, Leaf,
-  GitBranch, Container, Workflow, TestTube, Package, Terminal,
-  Triangle, Flame, Globe,
-} from 'lucide-react';
-import { motion } from 'motion/react';
-import { TypeAnimation } from 'react-type-animation';
-import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Github, Linkedin, Mail } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useState } from 'react';
 
+const interests = ['Finance', 'Data science', 'Fintech', 'Quantitative research'];
+const skillGroups = [
+  {
+    title: 'Data & quantitative finance',
+    skills: ['Python', 'SQL', 'Pandas', 'Yahoo Finance', 'Bloomberg Terminal', 'Quantitative research', 'Statistical analysis', 'Cointegration', 'OLS', 'Backtesting', 'Black–Scholes', 'Monte Carlo'],
+  },
+  {
+    title: 'Machine learning & AI',
+    skills: ['Machine learning', 'TensorFlow', 'Scikit-learn', 'Natural language processing', 'Cosine similarity', 'LLM analysis', 'OpenRouter API'],
+  },
+  {
+    title: 'Software development',
+    skills: ['React', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'Next.js', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'MongoDB', 'REST APIs', 'GraphQL', 'Streamlit'],
+  },
+  {
+    title: 'Tools & platforms',
+    skills: ['Git & GitHub', 'Docker', 'CI/CD', 'Jest', 'Webpack', 'VS Code', 'AWS', 'Vercel', 'Firebase', 'Netlify', 'Linux', 'Nginx'],
+  },
+];
 
-
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  github: string;
+  demo: string | null;
+  technologies: string[];
+  highlights: string[];
+}
 
 export default function Home() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [activeProject, setActiveProject] = useState(0);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState<string | null>(null);
 
-  const [activeCategory, setActiveCategory] = useState(0);
+  useEffect(() => {
+    const apiUrl = import.meta.env.VITE_API_URL;
+    if (!apiUrl) {
+      setProjectsError('Project list is not configured right now.');
+      setProjectsLoading(false);
+      return;
+    }
 
+    const controller = new AbortController();
+    fetch(`${apiUrl}/projects`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Could not load projects (HTTP ${response.status}).`);
+        }
+        return response.json() as Promise<Project[]>;
+      })
+      .then((data) => {
+        if (!Array.isArray(data)) {
+          throw new Error('The project list returned an unexpected response.');
+        }
+        setProjects(data);
+        setProjectsLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        setProjectsError(error instanceof Error ? error.message : 'Could not load projects.');
+        setProjectsLoading(false);
+      });
 
-  
+    return () => controller.abort();
+  }, []);
 
-const skillCategories = [
-    {
-      title: 'Frontend Development',
-      icon: Code,
-      color: 'emerald',
-      skills: [
-        { name: 'React', icon: Atom },
-        { name: 'TypeScript', icon: FileType },
-        { name: 'JavaScript', icon: Braces },
-        { name: 'HTML/CSS', icon: FileCode },
-        { name: 'Tailwind CSS', icon: Wind },
-        { name: 'Next.js', icon: Layers },
-      ],
-    },
-    {
-      title: 'Backend Development',
-      icon: Database,
-      color: 'cyan',
-      skills: [
-        { name: 'Node.js', icon: Server },
-        { name: 'Express', icon: Server },
-        { name: 'PostgreSQL', icon: Database },
-        { name: 'MongoDB', icon: Leaf },
-        { name: 'REST APIs', icon: Network },
-        { name: 'GraphQL', icon: Share2 },
-      ],
-    },
-    {
-      title: 'Tools & Technologies',
-      icon: Wrench,
-      color: 'emerald',
-      skills: [
-        { name: 'Git & GitHub', icon: GitBranch },
-        { name: 'Docker', icon: Container },
-        { name: 'CI/CD', icon: Workflow },
-        { name: 'Jest', icon: TestTube },
-        { name: 'Webpack', icon: Package },
-        { name: 'VS Code', icon: Terminal },
-      ],
-    },
-    {
-      title: 'Cloud & Deployment',
-      icon: Cloud,
-      color: 'cyan',
-      skills: [
-        { name: 'AWS', icon: Cloud },
-        { name: 'Vercel', icon: Triangle },
-        { name: 'Firebase', icon: Flame },
-        { name: 'Netlify', icon: Cloud },
-        { name: 'Linux', icon: Terminal },
-        { name: 'Nginx', icon: Globe },
-      ],
-    },
-  ];
+  useEffect(() => {
+    if (projects.length < 2) return;
 
+    const interval = window.setInterval(() => {
+      setActiveProject((current) => (current + 1) % projects.length);
+    }, 6000);
+
+    return () => window.clearInterval(interval);
+  }, [projects.length]);
+
+  const showProject = (index: number) => {
+    setActiveProject((current) => (current + index + projects.length) % projects.length);
+  };
+
+  const project = projects[activeProject];
 
   return (
-    <div className="min-h-[calc(100vh-8rem)] flex flex-col items-center bg-black relative overflow-hidden">
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            
-
-            <motion.h1
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300">
-                Kostub Kumar</span>
-            </motion.h1>
-
-            <motion.p
-              className="text-xl sm:text-2xl font-bold text-neutral-400 mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Northeastern 2029
-            </motion.p>
-
-            <motion.p
-              className="text-lg text-neutral-500 mb-10 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              I'm a second-year Data Science and Finance major at Northeastern 
-              University. I enjoy basketball, tennis, boxing, playing the 
-              guitar, and hitting the gym.
-            </motion.p>
-
-            <motion.div
-              className="flex flex-wrap gap-4 mb-12"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <Link
-                to="/projects"
-                className="group inline-flex items-center px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-all"
-              >
-                View My Work
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center px-6 py-3 border border-neutral-700 text-neutral-300 rounded-lg hover:border-neutral-600 hover:text-white transition-all"
-              >
-                Get In Touch
-              </Link>
-            </motion.div>
-
-            <motion.div
-              className="flex gap-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              <a
-                href="https://github.com/Kostub17"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-white hover:border-gray-600 transition-all"
-                aria-label="GitHub"
-              >
-                <Github size={24} />
-              </a>
-              <a
-                href="https://linkedin.com/in/kostub-kumar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-gray-300 hover:border-gray-600 transition-all"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={24} />
-              </a>
-              <a
-                href="mailto:kostubk@gmail.com"
-                className="p-3 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-white hover:border-gray-600 transition-all"
-                aria-label="Email"
-              >
-                <Mail size={24} />
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Profile Image Placeholder */}
+    <div className="overflow-hidden">
+      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-8 lg:py-14">
+        <div className="grid lg:grid-cols-[1.12fr_.88fr] gap-8 lg:gap-12 items-stretch">
           <motion.div
-            className="lg:ml-auto"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            className="min-h-[560px] lg:min-h-[640px] rounded-[32px] bg-[#ebe4d7] border border-[#ddd5c5] p-7 sm:p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
           >
-            <div className="relative">
-              {/* Image Container */}
-              <div className="relative bg-neutral-900 border border-neutral-800 rounded-2xl p-2 overflow-hidden">
-                <div className="aspect-square w-full max-w-md bg-neutral-800 rounded-xl flex items-center justify-center relative overflow-hidden">
-                  {/* Placeholder Content */}
-                  <div className="relative z-10 text-center p-8">
-                    <div className="relative bg-neutral-900 border border-neutral-800 rounded-2xl p-2 overflow-hidden">
-                      <img
-                        src="headshot2.jpeg"
-                        alt="Kostub Kumar"
-                        className="aspect-square w-full max-w-md rounded-xl object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#d5cbb8]" />
+            <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full border border-[#d5cbb8]" />
+
+            <div className="relative z-10 flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[.16em] text-[#777268]">
+              <span className="h-2 w-2 rounded-full bg-[#b75f45] shadow-[0_0_0_5px_rgba(183,95,69,.10)]" />
+              Northeastern University · Class of 2029
             </div>
-          </motion.div>
-        </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 w-full">
-
-        {/* About Me Section */}
-        <div>
-          <motion.h2
-            className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            About Me
-          </motion.h2>
-
-          <motion.div
-            className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-          >
-            <p className="text-neutral-400 leading-relaxed mb-4">
-              I'm a Second-Year Data Science and Business student at Northeastern University with a passion for working on 
-              things that sit at the intersection of finance and data. I am interested in working on projects that are in the
-              fintech space. I have experience working on many projects in the past such as a Pairs Trading Algorithm, 
-              a Semantic Legal Differenciator, a Heart Disease Detector, etc. Through these projects, I've built a strong 
-              foundation in tools such as React, Python, NestJS, machine learning, etc. 
-            </p>
-            <p className="text-neutral-400 leading-relaxed">
-              Outside of tech, I'm someone who's always staying active. You'll find me on the tennis court, playing 
-              basketball, or in the gym. I picked up guitar a while back and still play whenever I get the chance. I'm 
-              also deeply connected to my South Asian roots through UTSAV, Northeastern's South Asian cultural club, 
-              which has been one of the most meaningful parts of my college experience. Whether it's through code, music, 
-              or community, I'm always looking for ways to create something worth being proud of.
-              
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Skills Section */}
-        <div>
-          <motion.h2
-            className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Skills
-          </motion.h2>
-
-          <div className="flex flex-wrap gap-3 mb-8">
-          {skillCategories.map((category, index) => {
-            const Icon = category.icon;
-            return (
-              <button
-                key={index}
-                onClick={() => setActiveCategory(index)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-lg border transition-all ${
-                  activeCategory === index
-                    ? 'bg-gray-700 border-gray-600 text-white'
-                    : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:border-neutral-700'
-                }`}
+            <div className="relative z-10 max-w-[760px] py-12">
+              <motion.h1
+                className="text-[54px] sm:text-[72px] lg:text-[88px] leading-[.91] tracking-[-.065em] font-semibold"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.12 }}
               >
-                <Icon size={18} />
-                <span>{category.title}</span>
-              </button>
-            );
-          })}
-          </div>
+                Hi, I'm<br />
+                <span className="font-semibold tracking-[-.055em] text-[#b75f45]">Kostub Kumar</span>
+              </motion.h1>
+              <motion.p
+                className="mt-8 max-w-[580px] text-[17px] sm:text-[19px] leading-relaxed text-[#656159]"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.24 }}
+              >
+                A Data Science and Finance student turning complex data into thoughtful products, research, and real-world decisions.
+              </motion.p>
+            </div>
 
-          {/* Active Category Skills */}
+            <motion.div
+              className="relative z-10 flex flex-wrap items-center gap-3"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.34 }}
+            >
+              <Link to="/projects" className="h-13 px-5 pr-2 rounded-full bg-[#24231f] text-white flex items-center gap-5 text-[14px] font-semibold hover:bg-[#35342f] transition-colors">
+                Explore my work
+                <span className="h-9 w-9 rounded-full bg-[#f3efe7] text-[#24231f] flex items-center justify-center"><ArrowUpRight size={17} /></span>
+              </Link>
+              <Link to="/resume" className="h-13 px-5 rounded-full border border-[#cbc2b2] text-[14px] font-semibold flex items-center hover:bg-[#f8f5ef] transition-colors">View résumé</Link>
+            </motion.div>
+          </motion.div>
+
           <motion.div
-            key={activeCategory}
-            className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 mb-12"
-            initial={{ opacity: 0, y: 20 }}
+            className="min-h-[560px] lg:min-h-[640px] rounded-[32px] overflow-hidden relative border border-[#ded7c9] bg-[#f8f5ef] flex flex-col"
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.65, delay: 0.1 }}
           >
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {skillCategories[activeCategory].skills.map((skill, i) => {
-                const SkillIcon = skill.icon;
-                return (
+            <div className="relative h-[260px] sm:h-[300px] shrink-0 overflow-hidden bg-[#ebe4d7]">
+              {project && (
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={project.title}
+                    src={project.image}
+                    alt={`${project.title} project preview`}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    onError={(event) => {
+                      event.currentTarget.style.visibility = 'hidden';
+                    }}
+                  />
+                </AnimatePresence>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#24231f]/65 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/35 bg-[#f8f5ef]/90 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#56534b] backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#b75f45]" />
+                Featured work
+              </div>
+              {project && projects.length > 1 && (
+                <div className="absolute right-5 top-5 rounded-full bg-[#24231f]/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+                  {String(activeProject + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
+              {projectsLoading ? (
+                <div className="flex flex-1 items-center text-sm text-[#777268]" role="status">Loading featured projects…</div>
+              ) : projectsError ? (
+                <div className="flex flex-1 flex-col justify-center">
+                  <p className="text-[12px] uppercase tracking-[.16em] font-semibold text-[#b75f45] mb-3">Featured work</p>
+                  <h2 className="text-2xl font-semibold tracking-[-.04em]">Projects are taking a moment.</h2>
+                  <p className="mt-3 text-sm leading-6 text-[#777268]">{projectsError}</p>
+                </div>
+              ) : project ? (
+                <AnimatePresence mode="wait">
                   <motion.div
-                    key={i}
-                    className="group flex flex-col items-center justify-center gap-3 bg-neutral-950 border border-neutral-800 rounded-xl p-5 hover:border-gray-600 hover:bg-neutral-900 transition-all cursor-default"
-                    initial={{ opacity: 0, y: 10 }}
+                    key={project.title}
+                    className="flex flex-1 flex-col"
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: i * 0.05 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
                   >
-                    <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 group-hover:bg-neutral-800 group-hover:border-neutral-700 transition-all">
-                      <SkillIcon size={28} className="text-neutral-300 group-hover:text-white transition-colors" />
+                    <p className="text-[11px] uppercase tracking-[.16em] font-semibold text-[#b75f45] mb-2">Selected project</p>
+                    <h2 className="text-[25px] sm:text-[28px] leading-tight font-semibold tracking-[-.045em]">{project.title}</h2>
+                    <p className="mt-3 text-[14px] leading-6 text-[#777268] line-clamp-3">{project.description}</p>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.technologies.slice(0, 3).map((technology) => (
+                        <span key={technology} className="rounded-full border border-[#ded7c9] bg-[#f3efe7] px-3 py-1.5 text-[11px] text-[#656159]">{technology}</span>
+                      ))}
+                      {project.technologies.length > 3 && (
+                        <span className="rounded-full border border-[#ded7c9] bg-[#f3efe7] px-3 py-1.5 text-[11px] text-[#656159]">+{project.technologies.length - 3}</span>
+                      )}
                     </div>
-                    <span className="text-sm font-medium text-neutral-200 text-center">
-                      {skill.name}
-                    </span>
+
+                    <div className="mt-auto pt-5 flex items-center justify-between gap-3">
+                      <div className="flex gap-2">
+                        {project.github && (
+                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d4cdbc] px-4 text-[12px] font-semibold text-[#45443f] hover:bg-[#eee8dc] transition-colors">
+                            <Github size={15} /> Code
+                          </a>
+                        )}
+                        {project.demo && (
+                          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-[#b75f45] px-4 text-[12px] font-semibold text-white hover:bg-[#a95138] transition-colors">
+                            Live demo <ExternalLink size={14} />
+                          </a>
+                        )}
+                      </div>
+                      {projects.length > 1 && (
+                        <div className="flex items-center gap-1.5">
+                          <button type="button" onClick={() => showProject(-1)} aria-label="Previous featured project" className="h-9 w-9 rounded-full border border-[#d4cdbc] flex items-center justify-center text-[#45443f] hover:bg-[#eee8dc] transition-colors"><ChevronLeft size={17} /></button>
+                          <button type="button" onClick={() => showProject(1)} aria-label="Next featured project" className="h-9 w-9 rounded-full border border-[#d4cdbc] flex items-center justify-center text-[#45443f] hover:bg-[#eee8dc] transition-colors"><ChevronRight size={17} /></button>
+                        </div>
+                      )}
+                    </div>
+                    {projects.length > 1 && (
+                      <div className="mt-4 flex gap-1.5" aria-label="Choose featured project">
+                        {projects.map((item, index) => (
+                          <button
+                            key={item.title}
+                            type="button"
+                            onClick={() => setActiveProject(index)}
+                            aria-label={`Show ${item.title}`}
+                            aria-current={index === activeProject ? 'true' : undefined}
+                            className={`h-1.5 rounded-full transition-all ${index === activeProject ? 'w-7 bg-[#b75f45]' : 'w-1.5 bg-[#d4cdbc] hover:bg-[#b9af9f]'}`}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </motion.div>
-                );
-              })}
+                </AnimatePresence>
+              ) : (
+                <div className="flex flex-1 flex-col justify-center">
+                  <p className="text-sm text-[#777268]">No featured projects available yet.</p>
+                </div>
+              )}
+              <Link to="/projects" className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold text-[#656159] hover:text-[#b75f45] transition-colors">
+                View all projects <ArrowRight size={14} />
+              </Link>
             </div>
           </motion.div>
         </div>
+      </section>
 
-        {/* Contact Me Section */}
-        <div>
-          <motion.h2
-            className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-6 mt-20"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            Contact Me
-          </motion.h2>
-          <p className="text-neutral-400 mb-4">Feel free to reach out and connect with me!</p>
-
-          <motion.div
-            className="grid sm:grid-cols-3 gap-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-          >
-            
-            {/* Email */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 hover:border-emerald-400 transition-all group cursor-pointer">
-              <a
-                href="mailto:kostubk@gmail.com"
-                className="flex items-start gap-4"
-              >
-                <div className="p-3 bg-gray-900/30 rounded-lg group-hover:bg-gray-900/50 transition-all">
-                  <Mail className="text-white" size={24} />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold mb-1">Email</h3>
-                  <p className="text-neutral-400 text-sm">kostubk@gmail.com</p>
-                </div>
-              </a>
+      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+        <div className="grid lg:grid-cols-[.7fr_1.3fr] gap-10 lg:gap-16">
+          <div>
+            <p className="text-[12px] uppercase tracking-[.18em] font-semibold text-[#b75f45] mb-5">01 · About</p>
+            <h2 className="text-[38px] sm:text-[52px] leading-[1] tracking-[-.045em] font-semibold">A little<br />about me.</h2>
+          </div>
+          <div>
+            <p className="text-[24px] sm:text-[32px] leading-[1.35] tracking-[-.025em] text-[#45443f]">
+              I'm driven by the places where <span className="font-serif italic text-[#b75f45]">people, technology, and markets</span> meet. My work spans fintech, machine learning, and full-stack development.
+            </p>
+            <p className="mt-8 max-w-[760px] text-[16px] leading-7 text-[#777268]">
+              Away from the screen, you'll find me on a tennis court or basketball court, in the gym, playing guitar, or helping build community through UTSAV at Northeastern.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-2">
+              {interests.map((item) => <span key={item} className="rounded-full border border-[#d4cdbc] px-4 py-2 text-[13px] text-[#656159]">{item}</span>)}
             </div>
-
-            {/* Phone */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 hover:border-gray-500 transition-all group cursor-pointer">
-              <a
-                href="tel:+1234567890"
-                className="flex items-start gap-4"
-              >
-                <div className="p-3 bg-gray-900/30 rounded-lg group-hover:bg-gray-900/50 transition-all">
-                  <Phone className="text-gray-300" size={24} />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold mb-1">Phone</h3>
-                  <p className="text-neutral-400 text-sm">+1 (443) 666-1624</p>
-                </div>
-              </a>
-            </div>
-
-            {/* Location */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 hover:border-emerald-400 transition-all group cursor-pointer">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-gray-900/30 rounded-lg group-hover:bg-gray-900/50 transition-all">
-                  <MapPin className="text-white" size={24} />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold mb-1">Location</h3>
-                  <p className="text-neutral-400 text-sm">Boston, MA + Garnet Valley, PA</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Social Media Links */}
-          <motion.div
-            className="mt-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1 }}
-          >
-            
-            <div className="flex gap-4 flex-wrap">
-              <a
-                href="https://github.com/Kostub17"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-white hover:border-neutral-600 transition-all hover:bg-neutral-800 inline-flex items-center gap-2"
-                aria-label="GitHub"
-              >
-                <Github size={24} />
-                <span className="text-sm font-medium">GitHub</span>
-              </a>
-              <a
-                href="https://linkedin.com/in/kostub-kumar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-white hover:border-neutral-600 transition-all hover:bg-neutral-800 inline-flex items-center gap-2"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={24} />
-                <span className="text-sm font-medium">LinkedIn</span>
-              </a>
-              <a
-                href="https://instagram.com/kostub_kumar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-white hover:border-neutral-600 transition-all hover:bg-neutral-800 inline-flex items-center gap-2"
-                aria-label="Instagram"
-              >
-                <Instagram size={24} />
-                <span className="text-sm font-medium">Instagram</span>
-              </a>
-              
-            </div>
-          </motion.div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="border-y border-[#dad4c7]">
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-20">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-[12px] uppercase tracking-[.18em] font-semibold text-[#b75f45] mb-5">02 · Toolkit</p>
+              <h2 className="text-[38px] sm:text-[52px] leading-none tracking-[-.045em] font-semibold">A broad toolkit,<br className="hidden sm:block" /> built by doing.</h2>
+            </div>
+            <Link to="/experience" className="group flex items-center gap-2 text-[14px] font-semibold">More about my experience <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></Link>
+          </div>
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {skillGroups.map((group, index) => (
+              <motion.div
+                key={group.title}
+                className="rounded-[24px] border border-[#d4cdbc] bg-[#f8f5ef] p-5 sm:p-6"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <h3 className="text-[15px] leading-snug font-semibold tracking-[-.02em]">{group.title}</h3>
+                  <span className="text-[11px] tabular-nums text-[#aaa294]">{String(group.skills.length).padStart(2, '0')}</span>
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="rounded-lg border border-[#e1dbd0] bg-[#f3efe7] px-2.5 py-1.5 text-[12px] leading-tight text-[#656159]">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+          <p className="mt-5 text-[12px] text-[#8a8377]">Tools and methods used across coursework, projects, and research.</p>
+        </div>
+      </section>
+
+      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+        <div className="rounded-[32px] bg-[#24231f] text-[#f8f5ef] p-7 sm:p-10 lg:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div>
+            <p className="text-[12px] uppercase tracking-[.18em] text-[#cfc7b8] mb-5">03 · Contact</p>
+            <h2 className="max-w-[760px] text-[42px] sm:text-[64px] leading-[.98] tracking-[-.055em] font-semibold">Have a project or<br />idea in mind?</h2>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href="mailto:kostubk@gmail.com" className="h-13 px-5 rounded-full bg-[#b75f45] flex items-center gap-3 text-[14px] font-semibold"><Mail size={17} /> Send an email</a>
+            <a href="https://linkedin.com/in/kostub-kumar" target="_blank" rel="noreferrer" className="h-13 px-5 rounded-full border border-white/20 flex items-center gap-3 text-[14px] font-semibold"><Linkedin size={17} /> LinkedIn</a>
+            <a href="https://github.com/Kostub17" target="_blank" rel="noreferrer" className="h-13 w-13 rounded-full border border-white/20 flex items-center justify-center" aria-label="GitHub"><Github size={18} /></a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
-

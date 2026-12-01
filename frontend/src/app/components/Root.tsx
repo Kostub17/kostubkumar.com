@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation } from 'react-router';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -9,173 +9,103 @@ export default function Root() {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
   const navLinks = [
     { path: '/', label: 'Home' },
-    { path: '/resume', label: 'Resume' },
     { path: '/experience', label: 'Experience' },
     { path: '/education', label: 'Education' },
     { path: '/projects', label: 'Projects' },
-    { path: '/side-quests', label: 'Side Quests' },
-    { path: '/contact', label: 'Contact' },
+    { path: '/side-quests', label: 'Side quests' },
   ];
 
-  const isActive = (path: string) => {
-    if (path === '/') {
-      return location.pathname === '/';
-    }
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path: string) => path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   return (
-    <div className="min-h-screen flex flex-col bg-black">
-      {/* Header */}
+    <div className="min-h-screen flex flex-col bg-[#f3efe7] text-[#24231f]">
       <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'bg-black/80 backdrop-blur-xl border-b border-neutral-800/50 shadow-2xl shadow-gray-500/10'
-            : 'bg-transparent border-b border-transparent'
-        }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${scrolled ? 'bg-[#f8f5ef]/95 border-[#ded7c9] shadow-[0_8px_30px_rgba(56,48,38,.06)] backdrop-blur-xl' : 'bg-[#f3efe7]/90 border-transparent backdrop-blur-md'}`}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.55 }}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <Link to="/" className="group relative flex items-center gap-3">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full blur-md opacity-0 group-hover:opacity-70 transition-opacity duration-300"></div>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-2xl font-black text-white tracking-wide font-['Dancing_Script']">Kostub Kumar</span>
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8">
+          <div className={`relative flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-[72px]' : 'h-[84px]'}`}>
+            <Link to="/" className="flex items-center gap-3 group" aria-label="Go to home">
+              <div className="h-10 w-10 rounded-[14px] bg-[#24231f] text-[#f8f5ef] flex items-center justify-center text-[13px] font-semibold tracking-[-.06em] transition-transform group-hover:-rotate-3">KK</div>
+              <div className="hidden sm:block leading-tight">
+                <div className="text-[15px] font-semibold tracking-[-.045em]">Kostub <span className="font-normal text-[#777268]">Kumar</span></div>
+                <div className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#8a8377] mt-1">Data science · Finance</div>
               </div>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1 bg-neutral-900/50 backdrop-blur-sm border border-neutral-800/50 rounded-full px-2 py-2">
+            <nav className="hidden lg:flex h-full items-center gap-7 absolute left-1/2 -translate-x-1/2" aria-label="Main navigation">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="relative px-5 py-2.5 rounded-full group overflow-hidden"
+                  className={`relative flex h-full items-center text-[13px] font-medium transition-colors ${isActive(link.path) ? 'text-[#24231f]' : 'text-[#777268] hover:text-[#24231f]'}`}
                 >
                   {isActive(link.path) && (
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-gray-600 to-gray-700 rounded-full"
-                      layoutId="activeNav"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
+                    <motion.span layoutId="nav-indicator" className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#b75f45]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
                   )}
-                  <span
-                    className={`relative z-10 text-sm font-medium transition-colors ${
-                      isActive(link.path)
-                        ? 'text-white'
-                        : 'text-neutral-400 group-hover:text-white'
-                    }`}
-                  >
-                    {link.label}
-                  </span>
-                  {!isActive(link.path) && (
-                    <div className="absolute inset-0 bg-neutral-800 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  )}
+                  <span>{link.label}</span>
                 </Link>
               ))}
             </nav>
 
+            <Link to="/contact" className="hidden sm:flex items-center gap-2 py-2 text-[13px] font-semibold text-[#b75f45] hover:text-[#8f452f] transition-colors">
+              Let's talk
+              <ArrowUpRight size={16} />
+            </Link>
 
-            {/* Mobile Menu Button */}
-            <motion.button
+            <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white hover:border-gray-700 transition-all"
-              whileTap={{ scale: 0.9 }}
+              className="lg:hidden h-11 w-11 flex items-center justify-center text-[#24231f] hover:text-[#b75f45] transition-colors"
+              aria-label="Toggle navigation"
+              aria-expanded={mobileMenuOpen}
             >
-              <AnimatePresence mode="wait">
-                {mobileMenuOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <X size={20} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Menu size={20} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
+              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              className="md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-xl border-b border-neutral-800"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              className="lg:hidden border-t border-[#ded7c9] bg-[#f8f5ef] px-5 sm:px-8 py-3"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
             >
-              <div className="max-w-7xl mx-auto px-6 py-6">
-                <div className="flex flex-col space-y-2">
-                  {navLinks.map((link, index) => (
-                    <motion.div
-                      key={link.path}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                    >
-                      <Link
-                        to={link.path}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`block px-6 py-4 rounded-2xl transition-all ${
-                          isActive(link.path)
-                            ? 'bg-gradient-to-r from-gray-600 to-gray-700 text-white font-medium shadow-lg shadow-gray-500/30'
-                            : 'text-neutral-400 hover:bg-neutral-900 hover:text-white'
-                        }`}
-                      >
-                        {link.label}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+              {[...navLinks, { path: '/contact', label: 'Contact' }].map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`flex items-center justify-between border-b border-[#e7e1d7] px-2 py-3.5 text-sm last:border-b-0 ${isActive(link.path) ? 'font-semibold text-[#b75f45]' : 'text-[#656159] hover:text-[#24231f]'}`}
+                >
+                  {link.label}{isActive(link.path) && <span className="h-1.5 w-1.5 rounded-full bg-[#b75f45]" />}
+                </Link>
+              ))}
             </motion.div>
           )}
         </AnimatePresence>
       </motion.header>
 
-      {/* Spacer for fixed header */}
-      <div className="h-20"></div>
+      <main className="flex-1 pt-[100px]"><Outlet /></main>
 
-      {/* Main Content */}
-      <main className="flex-1">
-        <Outlet />
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-neutral-900 border-t border-neutral-800 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-center text-neutral-500 flex items-center justify-center gap-2">
-            <span>© {new Date().getFullYear()} My Portfolio. All rights reserved.</span>
-          </p>
+      <footer className="border-t border-[#dad4c7] mt-16">
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#777268]">
+          <p>© {new Date().getFullYear()} Kostub Kumar</p>
+          <p>Built with curiosity in Boston.</p>
         </div>
       </footer>
     </div>

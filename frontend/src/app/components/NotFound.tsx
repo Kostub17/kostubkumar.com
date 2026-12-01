@@ -3,7 +3,7 @@ import { Home, ArrowLeft } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center bg-black">
+    <div className="portfolio-page min-h-[calc(100vh-8rem)] flex items-center justify-center">
       <div className="max-w-md mx-auto px-4 text-center">
         <h1 className="text-9xl font-bold text-white mb-4">404</h1>
         <h2 className="text-3xl font-semibold text-white mb-4">

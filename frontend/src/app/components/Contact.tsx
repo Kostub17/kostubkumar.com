@@ -47,10 +47,10 @@ export default function Contact() {
     };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-black">
+    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-5xl mx-auto">
         <motion.h1
-          className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300 mb-2"
+          className="text-4xl sm:text-5xl font-bold mb-2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -195,7 +195,7 @@ export default function Contact() {
               </h2>
               <div className="space-y-4">
                 <motion.div
-                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-neutral-900 transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#eee8dc] transition-colors"
                   whileHover={{ x: 5 }}
                 >
                   <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
@@ -213,7 +213,7 @@ export default function Contact() {
                 </motion.div>
 
                 <motion.div
-                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-neutral-900 transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#eee8dc] transition-colors"
                   whileHover={{ x: 5 }}
                 >
                   <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
@@ -231,7 +231,7 @@ export default function Contact() {
                 </motion.div>
 
                 <motion.div
-                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-neutral-900 transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#eee8dc] transition-colors"
                   whileHover={{ x: 5 }}
                 >
                   <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
@@ -257,7 +257,7 @@ export default function Contact() {
                   href="https://github.com/Kostub17/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:border-neutral-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:bg-[#eee8dc] hover:border-neutral-600 transition-all"
                 >
                   <Github className="text-neutral-400" size={24} />
                   <span className="text-white">GitHub</span>
@@ -266,7 +266,7 @@ export default function Contact() {
                   href="https://linkedin.com/in/kostubkumar/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:border-neutral-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:bg-[#eee8dc] hover:border-neutral-600 transition-all"
                 >
                   <Linkedin className="text-neutral-400" size={24} />
                   <span className="text-white">LinkedIn</span>
@@ -275,7 +275,7 @@ export default function Contact() {
                   href="https://instagram.com/kostub_kumar/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:border-neutral-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:bg-[#eee8dc] hover:border-neutral-600 transition-all"
                 >
                   <Instagram className="text-neutral-400" size={24} />
                   <span className="text-white">Instagram</span>
