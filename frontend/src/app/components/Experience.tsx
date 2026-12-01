@@ -3,12 +3,22 @@ import { motion } from 'motion/react';
 
 const workExperiences = [
   {
-    title: 'Sales Associate',
-    company: 'TJX Inc.',
-    period: 'Jun 2024 - Dec 2024',
-    description: 'Provided exceptional customer service in a fast-paced retail environment, assisting customers with product selection and maintaining store presentation.',
+    title: 'Incoming Data Science Co-op',
+    company: 'TJX Companies Inc.',
+    period: 'Jan 2027 - May 2027',
+    description: '',
     achievements: [
-      'Reduced customer wait time by 40% through improved service processes',
+      
+    ],
+  },
+  {
+    title: 'Teaching Assistant',
+    company: 'Khoury College of Computer Science',
+    period: 'Aug 2026 - Dec 2026',
+    description: 'Responsible for 25+ students progress/grades and understanding of topics like Github, Git, etc.',
+    achievements: [
+      'Support 25+ students in CS1200 by holding weekly office hours and explaining concepts like Github, basic System Design, etc.',
+      'Grade assignments for 25+ students, giving detailed feedback on their work and aiding students with various technical questions.',
     ],
   },
   {
@@ -25,9 +35,31 @@ const workExperiences = [
 
 const campusExperiences = [
   {
+    title: 'Software Development Engineer',
+    company: 'Sandbox',
+    period: 'Jul 2026 - Present',
+    description: 'Working on Sandcastle, a personal software for sandbox which brings all their resources and tools into one place.',
+    achievements: [
+      'Building Sandcastle, a full-stack platform deployed on Vercel that combines Sandbox\’s scattered tools and creates one unified hub.',
+      'Designed relational database schemas using PostgreSQL defining relationships and constraints for club teams and members data.',
+      'Developing REST API endpoints with Next.js and TypeScript to handle create, read, and update operations in Supabase database.',
+    ],
+  },
+  {
+    title: 'Director of Finnovate',
+    company: 'Disrupt - The Fintech Initiative at Northeastern University',
+    period: 'Aug 2026 - Present',
+    description: 'Hosting a Fintech Startup Competition with over $2K prizes and 80+ students, 20+ teams competing.',
+    achievements: [
+      'Directed a Fintech Startup Competition with a $2000+ prize pool, leading and coordinating over 20 competing teams.',
+      'Managed competition logistics and judging criteria to ensure a fair, high-quality experience for 80+ students.',
+      'Served as a point of communication between Disrupt leadership, professional experienced judges, and competing teams.',
+    ],
+  },
+  {
     title: 'Quant Analyst',
     company: 'Disrupt - The Fintech Initiative at Northeastern University',
-    period: 'Jan 2026 - Present',
+    period: 'Jan 2026 - Jul 2026',
     description: 'Conduct quantitative research and analysis to develop trading strategies using Bloomberg Terminal data, Python, and machine learning techniques.',
     achievements: [
       'Developed a pairs trading algorithm that compared XOM and gold stocks',
@@ -37,7 +69,7 @@ const campusExperiences = [
   {
     title: 'Research Associate',
     company: 'Blockchain Club at Northeastern University',
-    period: 'Jan 2025 - Present',
+    period: 'Jan 2025 - Jun 2026',
     description: 'Researched and analyzed Solona blockchain and their Validator Architecture.',
     achievements: [
       'Researched and analyzed Solona blockchain and their Validator Architecture.',
@@ -47,7 +79,7 @@ const campusExperiences = [
   {
     title: 'Software Developer',
     company: 'AINU Dev Team at Northeastern University',
-    period: 'Sept 2025 - Present',
+    period: 'Sept 2025 - Jun 2026',
     description: 'Contributed to multiple projects in the NU AI Club.',
     achievements: [
       'Built a Semantic Legal Differenciator that uses NLP to differentiate between similar legal contracts.',

@@ -3,23 +3,23 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Gith
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
-const interests = ['Finance', 'Data science', 'Fintech', 'Quantitative research'];
+const interests = ['Data science', 'ML Modeling', 'AI Engineering', 'Fintech', 'Quantitative research'];
 const skillGroups = [
   {
-    title: 'Data & quantitative finance',
-    skills: ['Python', 'SQL', 'Pandas', 'Yahoo Finance', 'Bloomberg Terminal', 'Quantitative research', 'Statistical analysis', 'Cointegration', 'OLS', 'Backtesting', 'Black–Scholes', 'Monte Carlo'],
+    title: 'Data',
+    skills: ['Python', 'SQL', 'Pandas', 'Numpy', 'Data Visualization', 'Matplotlib', 'Seaborn', 'Excel', 'Financial Modeling', 'Yahoo Finance', 'Bloomberg Terminal', 'Statistical analysis', 'Stock Backtesting'],
   },
   {
     title: 'Machine learning & AI',
-    skills: ['Machine learning', 'TensorFlow', 'Scikit-learn', 'Natural language processing', 'Cosine similarity', 'LLM analysis', 'OpenRouter API'],
+    skills: [ 'PyTorch', 'Scikit-learn', 'LLM analysis', 'Natural language processing(NLP)', 'Cosine similarity', 'Text Embeddings', 'Cosine Similarity', 'OpenRouter API', 'RAG Pipelines'],
   },
   {
     title: 'Software development',
-    skills: ['React', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'Next.js', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'MongoDB', 'REST APIs', 'GraphQL', 'Streamlit'],
+    skills: ['TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'React', 'Next.js', 'NestJS', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'REST APIs', 'GraphQL', 'Streamlit'],
   },
   {
     title: 'Tools & platforms',
-    skills: ['Git & GitHub', 'Docker', 'CI/CD', 'Jest', 'Webpack', 'VS Code', 'AWS', 'Vercel', 'Firebase', 'Netlify', 'Linux', 'Nginx'],
+    skills: ['Git & GitHub', 'Docker', 'CI/CD', 'VS Code', 'Vercel', 'Railway', 'Postman', 'Power BI'],
   },
 ];
 
@@ -264,11 +264,13 @@ export default function Home() {
           </div>
           <div>
             <p className="text-[24px] sm:text-[32px] leading-[1.35] tracking-[-.025em] text-[#45443f]">
-              I'm driven by the places where <span className="font-serif italic text-[#b75f45]">people, technology, and markets</span> meet. My work spans fintech, machine learning, and full-stack development.
+              I'm a Northeastern student Majoring in Data Science and Finance. I'm interested to work in <span className="font-semibold tracking-[-.055em] text-[#b75f45]">Data Driven work</span> specializing in Machine Learning and AI. My work also spans fintech, quantitative reasoning, and full-stack development.
             </p>
+            {/*
             <p className="mt-8 max-w-[760px] text-[16px] leading-7 text-[#777268]">
               Away from the screen, you'll find me on a tennis court or basketball court, in the gym, playing guitar, or helping build community through UTSAV at Northeastern.
             </p>
+            */}
             <div className="mt-9 flex flex-wrap gap-2">
               {interests.map((item) => <span key={item} className="rounded-full border border-[#d4cdbc] px-4 py-2 text-[13px] text-[#656159]">{item}</span>)}
             </div>

@@ -3,7 +3,7 @@ import { Calendar, Award, Tag } from 'lucide-react';
 
 type QuestStatus = 'ACTIVE' | 'IN_PROGRESS' | 'COMPLETE' | 'QUEUED' | 'ONGOING';
 
-interface SideQuest {
+interface Interest {
   slug: string;
   title: string;
   status: QuestStatus;
@@ -14,7 +14,7 @@ interface SideQuest {
   rewards: string[];
 }
 
-const sideQuests: SideQuest[] = [
+const interests: Interest[] = [
   {
     slug: 'Basketball',
     title: 'Professional Pickup basketball Enjoyer',
@@ -106,7 +106,7 @@ const statusStyles: Record<QuestStatus, { badge: string; node: string }> = {
   },
 };
 
-export default function SideQuests() {
+export default function Interests() {
   return (
     <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-6xl mx-auto">
@@ -132,7 +132,7 @@ export default function SideQuests() {
           <div className="absolute top-0 bottom-0 left-4 md:left-1/2 md:-translate-x-1/2 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800" />
 
           <div className="space-y-12 md:space-y-16">
-            {sideQuests.map((quest, i) => {
+            {interests.map((quest, i) => {
               const styles = statusStyles[quest.status];
               const isLeft = i % 2 === 0;
 

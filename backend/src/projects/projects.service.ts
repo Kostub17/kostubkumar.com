@@ -5,6 +5,21 @@ export class ProjectsService {
   getProjects() {
     return [
     {
+      title: 'Sandcastle',
+      categories: ['Software'],
+      description:
+        'A unified internal platform for Sandbox, Northeastern’s student-led software incubator, replacing scattered tools like Notion with one place for docs, wiki pages, and member workflows. I designed the database schemas and am building the backend endpoints, including the Boba Buddies feature that lets any member create and break pairings on their own.',
+      technologies: ['TypeScript', 'Next.js', 'Supabase', 'PostgreSQL', 'Vercel'],
+      image: '/images/sandcastle.png',
+      github: null,
+      demo: null,
+      highlights: [
+        'Designed the relational database schemas',
+        'Built REST endpoints for member features like Boba Buddies pairings',
+        'Consolidates Notion docs and wiki into a single platform',
+      ],
+    },
+    {
       title: 'Pairs Trading Algorithm',
       categories: ['Quantitative Research', 'Finance'],
       description:
@@ -32,6 +47,21 @@ export class ProjectsService {
         'Semantic change detection',
         'LLM-powered analysis',
         'User-friendly interface',
+      ],
+    },
+    {
+      title: 'kostubkumar.com',
+      categories: ['Software'],
+      description:
+        'My personal portfolio site, built from scratch to showcase my projects, experience, and research interests. It has a React and TypeScript frontend backed by a NestJS API, with a terminal and trading-desk inspired design.',
+      technologies: ['TypeScript', 'React', 'NestJS', 'Node.js'],
+      image: '/images/kostubkumar-site.png',
+      github: 'https://github.com/Kostub17/YOUR-REPO-NAME',
+      demo: 'https://kostubkumar.com',
+      highlights: [
+        'Full-stack TypeScript with a React frontend and NestJS backend',
+        'Responsive layout that works on desktop and mobile',
+        'Modular, data-driven project and skills sections',
       ],
     },
     {
