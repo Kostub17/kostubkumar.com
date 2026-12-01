@@ -90,7 +90,7 @@ export default function Home() {
   return (
     <div className="overflow-hidden">
       <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-8 lg:py-14">
-        <div className="grid lg:grid-cols-[1.12fr_.88fr] gap-8 lg:gap-12 items-stretch">
+        <div className="grid lg:grid-cols-[1.12fr_.88fr] gap-8 lg:gap-12 items-start">
           <motion.div
             className="min-h-[560px] lg:min-h-[640px] rounded-[32px] bg-[#ebe4d7] border border-[#ddd5c5] p-7 sm:p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden"
             initial={{ opacity: 0, y: 24 }}
@@ -140,12 +140,24 @@ export default function Home() {
           </motion.div>
 
           <motion.div
-            className="min-h-[560px] lg:min-h-[640px] rounded-[32px] overflow-hidden relative border border-[#ded7c9] bg-[#f8f5ef] flex flex-col"
+            className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] border border-[#ded7c9] bg-[#f8f5ef]/70 p-4 sm:p-5 lg:mt-16 lg:max-w-[520px] lg:justify-self-end"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1 }}
           >
-            <div className="relative h-[260px] sm:h-[300px] shrink-0 overflow-hidden bg-[#ebe4d7]">
+            <div className="mb-3 flex items-center justify-between px-1">
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.15em] text-[#777268]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#b75f45]" />
+                Featured work
+              </p>
+              {project && projects.length > 1 && (
+                <span className="text-[11px] tabular-nums text-[#9a9386]">
+                  {String(activeProject + 1).padStart(2, '0')} <span className="text-[#c2b9aa]">/</span> {String(projects.length).padStart(2, '0')}
+                </span>
+              )}
+            </div>
+
+            <div className="relative h-[160px] sm:h-[180px] shrink-0 overflow-hidden rounded-[18px] bg-[#ebe4d7]">
               {project && (
                 <AnimatePresence mode="wait">
                   <motion.img
@@ -163,72 +175,60 @@ export default function Home() {
                   />
                 </AnimatePresence>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24231f]/65 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/35 bg-[#f8f5ef]/90 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#56534b] backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#b75f45]" />
-                Featured work
-              </div>
-              {project && projects.length > 1 && (
-                <div className="absolute right-5 top-5 rounded-full bg-[#24231f]/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-                  {String(activeProject + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-                </div>
-              )}
             </div>
 
-            <div className="flex flex-1 flex-col p-6 sm:p-7">
+            <div className="flex flex-col px-1 pt-4">
               {projectsLoading ? (
-                <div className="flex flex-1 items-center text-sm text-[#777268]" role="status">Loading featured projects…</div>
+                <div className="py-8 text-sm text-[#777268]" role="status">Loading featured projects…</div>
               ) : projectsError ? (
-                <div className="flex flex-1 flex-col justify-center">
-                  <p className="text-[12px] uppercase tracking-[.16em] font-semibold text-[#b75f45] mb-3">Featured work</p>
-                  <h2 className="text-2xl font-semibold tracking-[-.04em]">Projects are taking a moment.</h2>
-                  <p className="mt-3 text-sm leading-6 text-[#777268]">{projectsError}</p>
+                <div className="py-3">
+                  <h2 className="text-xl font-semibold tracking-[-.04em]">Projects are taking a moment.</h2>
+                  <p className="mt-2 text-sm leading-6 text-[#777268]">{projectsError}</p>
                 </div>
               ) : project ? (
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={project.title}
-                    className="flex flex-1 flex-col"
+                    className="flex flex-col"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.25 }}
                   >
-                    <p className="text-[11px] uppercase tracking-[.16em] font-semibold text-[#b75f45] mb-2">Selected project</p>
-                    <h2 className="text-[25px] sm:text-[28px] leading-tight font-semibold tracking-[-.045em]">{project.title}</h2>
-                    <p className="mt-3 text-[14px] leading-6 text-[#777268] line-clamp-3">{project.description}</p>
+                    <h2 className="text-[21px] sm:text-[23px] leading-tight font-semibold tracking-[-.04em]">{project.title}</h2>
+                    <p className="mt-2.5 text-[13px] leading-5 text-[#777268] line-clamp-3">{project.description}</p>
 
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.technologies.slice(0, 3).map((technology) => (
-                        <span key={technology} className="rounded-full border border-[#ded7c9] bg-[#f3efe7] px-3 py-1.5 text-[11px] text-[#656159]">{technology}</span>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 2).map((technology) => (
+                        <span key={technology} className="rounded-md bg-[#eee8dc] px-2.5 py-1 text-[10px] text-[#656159]">{technology}</span>
                       ))}
                       {project.technologies.length > 3 && (
-                        <span className="rounded-full border border-[#ded7c9] bg-[#f3efe7] px-3 py-1.5 text-[11px] text-[#656159]">+{project.technologies.length - 3}</span>
+                        <span className="rounded-md bg-[#eee8dc] px-2.5 py-1 text-[10px] text-[#656159]">+{project.technologies.length - 2}</span>
                       )}
                     </div>
 
-                    <div className="mt-auto pt-5 flex items-center justify-between gap-3">
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#e7e1d7] pt-3">
                       <div className="flex gap-2">
                         {project.github && (
-                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d4cdbc] px-4 text-[12px] font-semibold text-[#45443f] hover:bg-[#eee8dc] transition-colors">
-                            <Github size={15} /> Code
+                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-[12px] font-semibold text-[#45443f] hover:bg-[#eee8dc] transition-colors">
+                            <Github size={14} /> Code
                           </a>
                         )}
                         {project.demo && (
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-[#b75f45] px-4 text-[12px] font-semibold text-white hover:bg-[#a95138] transition-colors">
-                            Live demo <ExternalLink size={14} />
+                          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full bg-[#b75f45] px-3.5 text-[11px] font-semibold text-white hover:bg-[#a95138] transition-colors">
+                            Demo <ExternalLink size={13} />
                           </a>
                         )}
                       </div>
                       {projects.length > 1 && (
                         <div className="flex items-center gap-1.5">
-                          <button type="button" onClick={() => showProject(-1)} aria-label="Previous featured project" className="h-9 w-9 rounded-full border border-[#d4cdbc] flex items-center justify-center text-[#45443f] hover:bg-[#eee8dc] transition-colors"><ChevronLeft size={17} /></button>
-                          <button type="button" onClick={() => showProject(1)} aria-label="Next featured project" className="h-9 w-9 rounded-full border border-[#d4cdbc] flex items-center justify-center text-[#45443f] hover:bg-[#eee8dc] transition-colors"><ChevronRight size={17} /></button>
+                          <button type="button" onClick={() => showProject(-1)} aria-label="Previous featured project" className="h-8 w-8 rounded-full flex items-center justify-center text-[#777268] hover:bg-[#eee8dc] hover:text-[#24231f] transition-colors"><ChevronLeft size={16} /></button>
+                          <button type="button" onClick={() => showProject(1)} aria-label="Next featured project" className="h-8 w-8 rounded-full flex items-center justify-center text-[#777268] hover:bg-[#eee8dc] hover:text-[#24231f] transition-colors"><ChevronRight size={16} /></button>
                         </div>
                       )}
                     </div>
                     {projects.length > 1 && (
-                      <div className="mt-4 flex gap-1.5" aria-label="Choose featured project">
+                      <div className="mt-3 flex gap-1.5" aria-label="Choose featured project">
                         {projects.map((item, index) => (
                           <button
                             key={item.title}
@@ -248,7 +248,7 @@ export default function Home() {
                   <p className="text-sm text-[#777268]">No featured projects available yet.</p>
                 </div>
               )}
-              <Link to="/projects" className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold text-[#656159] hover:text-[#b75f45] transition-colors">
+              <Link to="/projects" className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a8377] hover:text-[#b75f45] transition-colors">
                 View all projects <ArrowRight size={14} />
               </Link>
             </div>

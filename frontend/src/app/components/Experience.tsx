@@ -1,238 +1,178 @@
-import { Briefcase, Calendar, MapPin, TrendingUp } from 'lucide-react';
+import { Briefcase, Calendar, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 
-export default function Experience() {
-  const work_experiences = [
-    {
-      title: 'Sales Associate',
-      company: 'TJX Inc.',
-      period: 'Jun 2024 - Dec 2024',
-      description: 'Provided exceptional customer service in a fast-paced retail environment, assisting customers with product selection and maintaining store presentation.',
-      achievements: [
-        'Reduced customer wait time by 40% through improved service processes',
-      ],
-    },
-    {
-      title: 'Guitar Teacher',
-      company: 'Glen Mills Music and Arts Center',
-      period: 'Feb 2024 - Jul 2024',
-      description: 'Taught guitar to young students of 7-12 years old and all skill levels, developing personalized lesson plans to help them achieve their musical goals using Trinity College Curriculum.',
-      achievements: [
-        'Helped 10+ students improve their guitar skills and pass Trinity College exams',
-        'Created engaging lesson plans that catered to different learning styles',
-      ],
-    },
-  ];
+const workExperiences = [
+  {
+    title: 'Sales Associate',
+    company: 'TJX Inc.',
+    period: 'Jun 2024 - Dec 2024',
+    description: 'Provided exceptional customer service in a fast-paced retail environment, assisting customers with product selection and maintaining store presentation.',
+    achievements: [
+      'Reduced customer wait time by 40% through improved service processes',
+    ],
+  },
+  {
+    title: 'Guitar Teacher',
+    company: 'Glen Mills Music and Arts Center',
+    period: 'Feb 2024 - Jul 2024',
+    description: 'Taught guitar to young students of 7-12 years old and all skill levels, developing personalized lesson plans to help them achieve their musical goals using Trinity College Curriculum.',
+    achievements: [
+      'Helped 10+ students improve their guitar skills and pass Trinity College exams',
+      'Created engaging lesson plans that catered to different learning styles',
+    ],
+  },
+];
 
-  const other_experiences = [
-    {
-      title: 'Quant Analyst',
-      company: 'Disrupt - The Fintech Initiative at Northeastern University',
-      period: 'Jan 2026 - Present',
-      description: 'Conduct quantitative research and analysis to develop trading strategies using Bloomberg Terminal data, Python, and machine learning techniques.',
-      achievements: [
-        'Developed a pairs trading algorithm that compared XOM and gold stocks',
-        'Developed a Black-Scholes option pricing model to price coffee commodities.'
-      ],
-    },
-    {
-      title: 'Research Associate',
-      company: 'Blockchain Club at Northeastern University',
-      period: 'Jan 2025 - Present',
-      description: 'Researched and analyzed Solona blockchain and their Validator Architecture.',
-      achievements: [
-        'Researched and analyzed Solona blockchain and their Validator Architecture.',
-        'Working on a research paper on the security of Solona’s Proof of History consensus mechanism.',
-      ],
-    },
-    {
-      title: 'Software Developer',
-      company: 'AINU Dev Team at Northeastern University',
-      period: 'Sept 2025 - Present',
-      description: 'Contributed to multiple projects in the NU AI Club.',
-      achievements: [
-        'Built a Semantic Legal Differenciator that uses NLP to differentiate between similar legal contracts.',
-        'Gained experience working on full stack projects using OpenRouter APIs.'
-      ],
-    },
-  ];
+const campusExperiences = [
+  {
+    title: 'Quant Analyst',
+    company: 'Disrupt - The Fintech Initiative at Northeastern University',
+    period: 'Jan 2026 - Present',
+    description: 'Conduct quantitative research and analysis to develop trading strategies using Bloomberg Terminal data, Python, and machine learning techniques.',
+    achievements: [
+      'Developed a pairs trading algorithm that compared XOM and gold stocks',
+      'Developed a Black-Scholes option pricing model to price coffee commodities.',
+    ],
+  },
+  {
+    title: 'Research Associate',
+    company: 'Blockchain Club at Northeastern University',
+    period: 'Jan 2025 - Present',
+    description: 'Researched and analyzed Solona blockchain and their Validator Architecture.',
+    achievements: [
+      'Researched and analyzed Solona blockchain and their Validator Architecture.',
+      'Working on a research paper on the security of Solona’s Proof of History consensus mechanism.',
+    ],
+  },
+  {
+    title: 'Software Developer',
+    company: 'AINU Dev Team at Northeastern University',
+    period: 'Sept 2025 - Present',
+    description: 'Contributed to multiple projects in the NU AI Club.',
+    achievements: [
+      'Built a Semantic Legal Differenciator that uses NLP to differentiate between similar legal contracts.',
+      'Gained experience working on full stack projects using OpenRouter APIs.',
+    ],
+  },
+];
 
+function ExperienceCard({
+  experience,
+  index,
+}: {
+  experience: (typeof workExperiences)[number] | (typeof campusExperiences)[number];
+  index: number;
+}) {
   return (
-    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-4xl mx-auto">
-        <motion.h1
-          className="text-3xl sm:text-5xl font-bold mb-8"
-          initial={{ opacity: 0, y: 20 }}
+    <motion.article
+      className="group relative overflow-hidden rounded-[26px] border border-[#ded7c9] bg-[#f8f5ef] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9b9a5] hover:shadow-[0_18px_40px_rgba(56,48,38,.08)]"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+    >
+      <div className="absolute right-0 top-0 h-28 w-28 rounded-bl-[80px] bg-[#eee8dc] transition-colors group-hover:bg-[#e8ddce]" />
+      <div className="relative">
+        <div className="mb-7 flex items-center justify-between">
+          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#ebe4d7] text-[#9c583f]">
+            <Briefcase size={18} />
+          </span>
+          <span className="text-[12px] font-semibold tracking-[.14em] text-[#aaa294]">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 className="text-[23px] font-semibold leading-tight tracking-[-.04em] text-[#24231f]">
+              {experience.title}
+            </h3>
+            <p className="mt-1.5 text-[14px] font-medium leading-snug text-[#8f513f]">
+              {experience.company}
+            </p>
+          </div>
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#ded7c9] bg-[#f3efe7] px-3 py-1.5 text-[11px] font-medium text-[#777268]">
+            <Calendar size={13} />
+            {experience.period}
+          </span>
+        </div>
+
+        <p className="mt-5 text-[14px] leading-6 text-[#656159]">
+          {experience.description}
+        </p>
+
+        <div className="mt-6 border-t border-[#e7e1d7] pt-5">
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.16em] text-[#9a9386]">
+            Highlights
+          </p>
+          <ul className="space-y-2.5">
+            {experience.achievements.map((achievement) => (
+              <li key={achievement} className="flex items-start gap-2.5 text-[13px] leading-5 text-[#45443f]">
+                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b75f45]" />
+                {achievement}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Experience() {
+  return (
+    <div className="portfolio-page">
+      <div className="mx-auto max-w-[1380px] px-5 py-10 sm:px-8 sm:py-14">
+        <motion.header
+          className="relative mb-16 overflow-hidden rounded-[32px] border border-[#ddd5c5] bg-[#ebe4d7] px-7 py-10 sm:px-12 sm:py-14"
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          Experience
-        </motion.h1>
+          <div className="absolute -right-12 -top-32 h-72 w-72 rounded-full border border-[#d5cbb8]" />
+          <div className="absolute -right-2 -top-20 h-52 w-52 rounded-full border border-[#d5cbb8]" />
+          <div className="relative max-w-3xl">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[.2em] text-[#b75f45]">The path so far</p>
+            <h1 className="text-[48px] font-semibold leading-[.98] tracking-[-.06em] text-[#24231f] sm:text-[70px]">Experience<span className="text-[#b75f45]">.</span></h1>
+            <p className="mt-5 max-w-2xl text-[16px] leading-7 text-[#656159] sm:text-[18px]">
+              Roles and projects that have shaped how I think, build, and work with people.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 text-[12px] font-medium text-[#777268]">
+              <span className="rounded-full border border-[#d4cdbc] bg-[#f3efe7]/70 px-4 py-2">2 professional roles</span>
+              <span className="rounded-full border border-[#d4cdbc] bg-[#f3efe7]/70 px-4 py-2">3 campus experiences</span>
+            </div>
+          </div>
+        </motion.header>
 
-        <motion.h2
-            className="text-4xl font-semibold text-white mt-10 mb-7 pl-4 md:pl-8 flex items-center gap-3"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          Work Experience
-        </motion.h2>
-
-        {/* Timeline */}
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800"></div>
-
-          <div className="space-y-12">
-            {work_experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                className="relative pl-8 md:pl-20"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-6 top-0 w-5 h-5 rounded-full bg-white border-4 border-black"></div>
-
-                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-neutral-700 transition-all">
-                  <div>
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                      <div>
-                        <div className="flex items-center gap-3 mb-2">
-                          <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
-                            <TrendingUp className="text-white" size={18} />
-                          </div>
-                          <h2 className="text-2xl font-semibold text-white">
-                            {exp.title}
-                          </h2>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-3 ml-12 text-sm">
-                          <div className="flex items-center gap-2 text-neutral-300">
-                            <Briefcase size={16} />
-                            <span className="font-medium">{exp.company}</span>
-                          </div>
-                          <div className="flex items-center gap-2 text-neutral-500">
-                            <Calendar size={16} />
-                            <span>{exp.period}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-neutral-400 mb-6 leading-relaxed bg-neutral-900/50 p-4 rounded-lg border border-neutral-800">
-                      {exp.description}
-                    </p>
-
-                    <div>
-                      <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                        <div className="w-1 h-4 bg-white rounded-full"></div>
-                        Key Achievements:
-                      </h3>
-                      <div className="space-y-3">
-                        {exp.achievements.map((achievement, i) => (
-                          <motion.div
-                            key={i}
-                            className="flex items-start gap-3 bg-neutral-900/30 p-3 rounded-lg border border-neutral-800/50"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.2 + i * 0.1 }}
-                          >
-                            <span className="text-neutral-300 mt-1">▸</span>
-                            <span className="text-neutral-400">{achievement}</span>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <section className="mb-16">
+          <div className="mb-7 flex items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">01 · Professional</p>
+              <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Work experience</h2>
+            </div>
+            <span className="hidden text-[12px] text-[#9a9386] sm:block">Learning through people and practice</span>
+          </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {workExperiences.map((experience, index) => (
+              <ExperienceCard key={experience.title} experience={experience} index={index} />
             ))}
           </div>
-        </div>
+        </section>
 
-
-        <motion.h2
-            className="text-4xl font-semibold text-white mt-20 mb-7 pl-4 md:pl-8 flex items-center gap-3"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          Other Experience
-        </motion.h2>
-
-        {/* Timeline */}
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800"></div>
-
-          <div className="space-y-12">
-            {other_experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                className="relative pl-8 md:pl-20"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-6 top-0 w-5 h-5 rounded-full bg-white border-4 border-black"></div>
-
-                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-neutral-700 transition-all">
-                  <div>
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                      <div>
-                        <div className="flex items-center gap-3 mb-2">
-                          <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
-                            <TrendingUp className="text-white" size={18} />
-                          </div>
-                          <h2 className="text-2xl font-semibold text-white">
-                            {exp.title}
-                          </h2>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-3 ml-12 text-sm">
-                          <div className="flex items-center gap-2 text-neutral-300">
-                            <Briefcase size={16} />
-                            <span className="font-medium">{exp.company}</span>
-                          </div>
-                          <div className="flex items-center gap-2 text-neutral-500">
-                            <Calendar size={16} />
-                            <span>{exp.period}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-neutral-400 mb-6 leading-relaxed bg-neutral-900/50 p-4 rounded-lg border border-neutral-800">
-                      {exp.description}
-                    </p>
-
-                    <div>
-                      <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                        <div className="w-1 h-4 bg-white rounded-full"></div>
-                        Key Achievements:
-                      </h3>
-                      <div className="space-y-3">
-                        {exp.achievements.map((achievement, i) => (
-                          <motion.div
-                            key={i}
-                            className="flex items-start gap-3 bg-neutral-900/30 p-3 rounded-lg border border-neutral-800/50"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.2 + i * 0.1 }}
-                          >
-                            <span className="text-neutral-300 mt-1">▸</span>
-                            <span className="text-neutral-400">{achievement}</span>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+        <section>
+          <div className="mb-7 flex items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">02 · Northeastern</p>
+              <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Campus & research</h2>
+            </div>
+            <ArrowUpRight className="mb-1 hidden text-[#b75f45] sm:block" size={22} />
+          </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {campusExperiences.map((experience, index) => (
+              <ExperienceCard key={experience.title} experience={experience} index={index} />
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

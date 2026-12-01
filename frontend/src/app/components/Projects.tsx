@@ -1,6 +1,9 @@
-import { ExternalLink, Github, Star, GitFork, Eye } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+
+const categories = ['All', 'Software', 'ML/AI', 'Quantitative Research', 'Finance'] as const;
+type ProjectCategory = (typeof categories)[number];
 
 interface Project {
   title: string;
@@ -10,16 +13,20 @@ interface Project {
   demo: string;
   technologies: string[];
   highlights: string[];
-  stats: {
-    stars: number;
-    forks: number;
-    watchers: number;
-  };
+  categories?: ProjectCategory[];
 }
+
+const projectCategories: Record<string, ProjectCategory[]> = {
+  'Pairs Trading Algorithm': ['Quantitative Research', 'Finance'],
+  'Semantic Contract Differentiation Tool': ['Software', 'ML/AI'],
+  'Health Disease Detection System': ['ML/AI'],
+  'Pricing Comodities Model': ['Quantitative Research', 'Finance'],
+};
 
 export default function Projects() {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,6 +55,12 @@ export default function Projects() {
       });
   }, []);
 
+  const getProjectCategories = (project: Project) =>
+    project.categories?.length ? project.categories : projectCategories[project.title] ?? [];
+  const filteredProjects = activeCategory === 'All'
+    ? projects
+    : projects.filter((project) => getProjectCategories(project).includes(activeCategory));
+
   return (
     <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-6xl mx-auto">
@@ -67,6 +80,42 @@ export default function Projects() {
         >
           A showcase of my recent work and side projects
         </motion.p>
+
+        {!loading && !error && projects.length > 0 && (
+          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-[#ded7c9] py-4" aria-label="Filter projects by category">
+            {categories.map((category) => {
+              const count = category === 'All'
+                ? projects.length
+                : projects.filter((project) => getProjectCategories(project).includes(category)).length;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  aria-pressed={activeCategory === category}
+                  className={`relative py-2 text-sm transition-colors ${
+                    activeCategory === category
+                      ? 'font-semibold text-[#24231f]'
+                      : 'text-[#777268] hover:text-[#24231f]'
+                  }`}
+                >
+                  {category}
+                  <span className={`ml-2 text-[11px] tabular-nums ${activeCategory === category ? 'text-[#b75f45]' : 'text-[#aaa294]'}`}>
+                    {String(count).padStart(2, '0')}
+                  </span>
+                  {activeCategory === category && (
+                    <motion.span
+                      layoutId="project-filter-indicator"
+                      className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-[#b75f45]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Stats section if needed
         <motion.div
@@ -111,10 +160,17 @@ export default function Projects() {
             <div className="col-span-full text-center py-12">
               <div className="text-neutral-400">No projects found.</div>
             </div>
+          ) : filteredProjects.length === 0 ? (
+            <div className="col-span-full rounded-2xl border border-[#ded7c9] bg-[#f8f5ef] px-6 py-12 text-center">
+              <p className="font-medium text-[#45443f]">No projects in this category yet.</p>
+              <button type="button" onClick={() => setActiveCategory('All')} className="mt-3 text-sm font-semibold text-[#b75f45] hover:text-[#8f452f]">
+                Show all projects
+              </button>
+            </div>
           ) : (
-            projects.map((project, index) => (
+            filteredProjects.map((project, index) => (
               <motion.div
-                key={index}
+                key={project.title}
                 className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:border-neutral-700 transition-all"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -138,6 +194,13 @@ export default function Projects() {
                 <h2 className="text-2xl font-semibold text-white mb-3 group-hover:text-gray-300 transition-colors">
                   {project.title}
                 </h2>
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {getProjectCategories(project).map((category) => (
+                    <span key={category} className="rounded-full bg-[#eee8dc] px-3 py-1 text-[11px] font-medium text-[#8f513f]">
+                      {category}
+                    </span>
+                  ))}
+                </div>
                 <p className="text-neutral-400 mb-4 leading-relaxed">
                   {project.description}
                 </p>

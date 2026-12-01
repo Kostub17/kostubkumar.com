@@ -6,6 +6,7 @@ export class ProjectsService {
     return [
     {
       title: 'Pairs Trading Algorithm',
+      categories: ['Quantitative Research', 'Finance'],
       description:
         'A quantitative pairs trading analysis tool that evaluates whether XOM and GS are suitable for a mean-reversion strategy using statistical tests including cointegration, ADF, OLS hedge ratio, half-life, and Sharpe ratio backtesting.',
       technologies: ['Python', 'Yahoo Finance', 'Mean Reversion Analysis', 'Quantitative Finance'],
@@ -20,6 +21,7 @@ export class ProjectsService {
     },
     {
       title: 'Semantic Contract Differentiation Tool',
+      categories: ['Software', 'ML/AI'],
       description:
         'A tool that automatically identifies substantive legal changes between two contract versions by combining semantic similarity scoring with targeted LLM analysis to flag only the clauses that truly matter.',
       technologies: ['OpenRouter API', 'Streamlit UI', 'LLM Analysis', 'Cosine Similarity', 'Natural Language Processing'],
@@ -34,6 +36,7 @@ export class ProjectsService {
     },
     {
       title: 'Health Disease Detection System',
+      categories: ['ML/AI'],
       description:
         'Created 2 ML models to predict the liklihood of heart disease based on patient data. The model is trained on 400,000+ patient records and achieves an accuracy of 91%.',
       technologies: ['Python', 'TensorFlow', 'Pandas', 'Scikit-learn'],
@@ -48,6 +51,7 @@ export class ProjectsService {
     },
     {
       title: 'Pricing Comodities Model',
+      categories: ['Quantitative Research', 'Finance'],
       description:
         'A model that predicts the future price of commodities based on historical price data, market trends, and economic indicators. The model uses the cost of carry model, black-scholes model and monte carlo simulations to generate price predictions with a high degree of accuracy.',
       technologies: ['Python', 'Cost-of-Carry Model', 'Black-Scholes Model', 'Monte Carlo Simulations'],

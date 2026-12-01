@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, redirect } from 'react-router';
 import Root from './components/Root';
 import Home from './components/Home';
 import Resume from './components/Resume';
@@ -19,7 +19,8 @@ export const router = createBrowserRouter([
       { path: 'experience', Component: Experience },
       { path: 'education', Component: Education },
       { path: 'projects', Component: Projects },
-      { path: 'side-quests', Component: SideQuests },
+      { path: 'interests', Component: SideQuests },
+      { path: 'side-quests', loader: () => redirect('/interests') },
       { path: 'contact', Component: Contact },
       { path: '*', Component: NotFound },
     ],

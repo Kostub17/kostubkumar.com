@@ -116,7 +116,7 @@ export default function SideQuests() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Side Quests
+          Interests
         </motion.h1>
         <motion.p
           className="text-lg text-neutral-400 mb-16"
