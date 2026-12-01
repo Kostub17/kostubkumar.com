@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Github, Linkedin, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { getProjectImage } from '../projectImages';
 
 const interests = ['Data science', 'ML Modeling', 'AI Engineering', 'Fintech', 'Quantitative research'];
 const skillGroups = [
@@ -162,7 +163,7 @@ export default function Home() {
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={project.title}
-                    src={project.image}
+                    src={getProjectImage(project.title, project.image)}
                     alt={`${project.title} project preview`}
                     className="absolute inset-0 h-full w-full object-cover"
                     initial={{ opacity: 0, scale: 1.03 }}

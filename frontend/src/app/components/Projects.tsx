@@ -1,6 +1,7 @@
 import { ExternalLink, Github } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { getProjectImage } from '../projectImages';
 
 const categories = ['All', 'Software', 'ML/AI', 'Quantitative Research', 'Finance'] as const;
 type ProjectCategory = (typeof categories)[number];
@@ -181,7 +182,7 @@ export default function Projects() {
 
               <div className="relative h-48 bg-neutral-800 overflow-hidden">
                 <motion.img
-                  src={project.image}
+                  src={getProjectImage(project.title, project.image)}
                   alt={project.title}
                   className="w-full h-full object-cover"
                   animate={{ scale: hoveredProject === index ? 1.1 : 1 }}
