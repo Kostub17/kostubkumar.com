@@ -1,5 +1,6 @@
 import { Award, BookOpen, GraduationCap, Medal, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
+import PageHeader, { HeaderChip } from './PageHeader';
 
 const education = [
   {
@@ -78,33 +79,19 @@ const certifications = [
 
 export default function Education() {
   return (
-    <div className="portfolio-page">
+    <div>
       <div className="mx-auto max-w-[1380px] px-5 py-10 sm:px-8 sm:py-14">
-        <motion.header
-          className="relative mb-16 overflow-hidden rounded-[32px] border border-[#ddd5c5] bg-[#ebe4d7] px-7 py-10 sm:px-12 sm:py-14"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+        <PageHeader
+          title="Education"
+          subtitle="Academic foundations, curious detours, and the ideas I keep building on."
         >
-          <div className="absolute -right-12 -top-32 h-72 w-72 rounded-full border border-[#d5cbb8]" />
-          <div className="absolute -right-2 -top-20 h-52 w-52 rounded-full border border-[#d5cbb8]" />
-          <div className="relative max-w-3xl">
-            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[.2em] text-[#b75f45]">Learning, always</p>
-            <h1 className="text-[48px] font-semibold leading-[.98] tracking-[-.06em] text-[#24231f] sm:text-[70px]">Education<span className="text-[#b75f45]">.</span></h1>
-            <p className="mt-5 max-w-2xl text-[16px] leading-7 text-[#656159] sm:text-[18px]">
-              Academic foundations, curious detours, and the ideas I keep building on.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 text-[12px] font-medium text-[#777268]">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#d4cdbc] bg-[#f3efe7]/70 px-4 py-2"><GraduationCap size={14} /> Data Science & Finance</span>
-              <span className="rounded-full border border-[#d4cdbc] bg-[#f3efe7]/70 px-4 py-2">Class of 2029</span>
-            </div>
-          </div>
-        </motion.header>
+          <HeaderChip><GraduationCap size={14} /> Data Science & Finance</HeaderChip>
+          <HeaderChip>Class of 2029</HeaderChip>
+        </PageHeader>
 
         <section className="mb-16">
           <div className="mb-7">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">01 · Academic journey</p>
-            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Degrees & foundations</h2>
+            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Degrees & foundations</h2>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
@@ -113,40 +100,45 @@ export default function Education() {
                 key={item.institution}
                 className={`relative overflow-hidden rounded-[28px] border p-6 sm:p-8 ${
                   index === 0
-                    ? 'border-[#d5cbb8] bg-[#e9e1d3] lg:row-span-1'
-                    : 'border-[#ded7c9] bg-[#f8f5ef]'
+                    ? 'border-[#d4805f]/30 bg-[#2e2b25] lg:row-span-1'
+                    : 'border-white/10 bg-[#2a2823]'
                 }`}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.45, delay: index * 0.1 }}
               >
-                {index === 0 && <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border border-[#d5cbb8]" />}
+                {index === 0 && (
+                  <>
+                    <div aria-hidden="true" className="absolute -right-16 -top-16 h-52 w-52 rounded-full border border-[#d4805f]/20" />
+                    <div aria-hidden="true" className="absolute -right-6 -top-6 h-28 w-28 rounded-full border border-[#d4805f]/20" />
+                  </>
+                )}
                 <div className="relative">
                   <div className="mb-8 flex items-start justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-[#f3efe7] text-[#9c583f]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white/5 text-[#d4805f]">
                       {index === 0 ? <GraduationCap size={22} /> : <Medal size={21} />}
                     </span>
-                    <span className="rounded-full border border-[#d4cdbc] px-3 py-1.5 text-[11px] font-medium text-[#777268]">{item.period}</span>
+                    <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] font-medium text-[#a59e90]">{item.period}</span>
                   </div>
 
-                  <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#9a6a55]">{item.degree}</p>
-                  <h3 className="mt-2 text-[25px] font-semibold leading-tight tracking-[-.045em] text-[#24231f] sm:text-[29px]">{item.institution}</h3>
+                  <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#d4805f]">{item.degree}</p>
+                  <h3 className="mt-2 text-[25px] font-semibold leading-tight tracking-[-.045em] text-[#f3efe7] sm:text-[29px]">{item.institution}</h3>
                   <div className="mt-5 flex items-center gap-3">
-                    <div className="rounded-[14px] bg-[#24231f] px-4 py-2.5 text-[#f8f5ef]">
-                      <span className="block text-[9px] uppercase tracking-[.15em] text-[#cfc7b8]">GPA</span>
+                    <div className="rounded-[14px] bg-[#f3efe7] px-4 py-2.5 text-[#24231f] shadow-[0_0_30px_rgba(243,239,231,.08)]">
+                      <span className="block text-[9px] uppercase tracking-[.15em] text-[#777268]">GPA</span>
                       <span className="text-[17px] font-semibold">{item.gpa}</span>
                     </div>
-                    <p className="max-w-[260px] text-[13px] leading-5 text-[#656159]">{item.description}</p>
+                    <p className="max-w-[260px] text-[13px] leading-5 text-[#bdb5a6]">{item.description}</p>
                   </div>
 
-                  <div className="mt-7 border-t border-[#d5cbb8] pt-5">
-                    <h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#777268]">
-                      <BookOpen size={14} className="text-[#b75f45]" /> Coursework
+                  <div className="mt-7 border-t border-white/10 pt-5">
+                    <h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#a59e90]">
+                      <BookOpen size={14} className="text-[#d4805f]" /> Coursework
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {item.coursework.map((course) => (
-                        <span key={course} className="rounded-lg border border-[#d8d0c2] bg-[#f8f5ef]/70 px-3 py-1.5 text-[12px] text-[#56534b]">{course}</span>
+                        <span key={course} className="rounded-lg border border-white/10 bg-white/[.04] px-3 py-1.5 text-[12px] text-[#cfc7b8]">{course}</span>
                       ))}
                     </div>
                   </div>
@@ -158,29 +150,28 @@ export default function Education() {
 
         <section className="mb-16">
           <div className="mb-7">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">02 · Beyond the classroom</p>
-            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Programs & pursuits</h2>
+            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Programs & pursuits</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {otherEducation.map((item, index) => (
               <motion.article
                 key={item.program}
-                className="group rounded-[24px] border border-[#ded7c9] bg-[#f8f5ef] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9b9a5] hover:shadow-[0_16px_36px_rgba(56,48,38,.07)]"
+                className="group rounded-[24px] border border-white/10 bg-[#2a2823] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4805f]/40 hover:shadow-[0_16px_36px_rgba(0,0,0,.3)]"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.4, delay: (index % 3) * 0.07 }}
               >
                 <div className="mb-6 flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#ebe4d7] text-[#9c583f]"><Sparkles size={17} /></span>
-                  <span className="text-[11px] font-medium text-[#9a9386]">{item.period}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-white/5 text-[#d4805f]"><Sparkles size={17} /></span>
+                  <span className="text-[11px] font-medium text-[#8a8377]">{item.period}</span>
                 </div>
-                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#9a6a55]">{item.institution}</p>
-                <h3 className="mt-1.5 text-[19px] font-semibold leading-snug tracking-[-.03em] text-[#24231f]">{item.program}</h3>
-                <p className="mt-3 text-[13px] leading-5 text-[#777268]">{item.description}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#e7e1d7] pt-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#d4805f]">{item.institution}</p>
+                <h3 className="mt-1.5 text-[19px] font-semibold leading-snug tracking-[-.03em] text-[#f3efe7]">{item.program}</h3>
+                <p className="mt-3 text-[13px] leading-5 text-[#a59e90]">{item.description}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
                   {item.skills.map((skill) => (
-                    <span key={skill} className="rounded-md bg-[#f3efe7] px-2.5 py-1 text-[11px] text-[#656159]">{skill}</span>
+                    <span key={skill} className="rounded-md bg-white/5 px-2.5 py-1 text-[11px] text-[#cfc7b8]">{skill}</span>
                   ))}
                 </div>
               </motion.article>
@@ -190,25 +181,24 @@ export default function Education() {
 
         <section>
           <div className="mb-7">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">03 · Continued learning</p>
-            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Certifications</h2>
+            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Certifications</h2>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {certifications.map((certification, index) => (
               <motion.article
                 key={certification.name}
-                className="flex items-center gap-4 rounded-[20px] border border-[#ded7c9] bg-[#f8f5ef] p-5 transition-colors hover:border-[#c9b9a5]"
+                className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-[#2a2823] p-5 transition-colors hover:border-[#d4805f]/40"
                 initial={{ opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.35, delay: (index % 2) * 0.07 }}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#ebe4d7] text-[#9c583f]"><Award size={19} /></span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white/5 text-[#d4805f]"><Award size={19} /></span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[14px] font-semibold leading-snug text-[#24231f]">{certification.name}</h3>
-                  <p className="mt-1 text-[12px] text-[#777268]">{certification.issuer}</p>
+                  <h3 className="text-[14px] font-semibold leading-snug text-[#f3efe7]">{certification.name}</h3>
+                  <p className="mt-1 text-[12px] text-[#a59e90]">{certification.issuer}</p>
                 </div>
-                <span className="shrink-0 text-[11px] font-medium text-[#9a9386]">{certification.year}</span>
+                <span className="shrink-0 text-[11px] font-medium text-[#8a8377]">{certification.year}</span>
               </motion.article>
             ))}
           </div>

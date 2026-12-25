@@ -35,7 +35,7 @@ interface Flight {
 const BG = '#24231f';
 const INK: RGB = [243, 239, 231];
 const ACCENT: RGB = [212, 128, 95];
-const PAGE_BG = '#f3efe7';
+const LIGHT = '#f3efe7'; // the screen whites out into this as you fly through a ring
 
 // Depth is in "tunnel units": the nearest page ring rests at depth 1, and its
 // on-screen radius is S / depth (S is set from the viewport size each frame).
@@ -356,7 +356,7 @@ const Tunnel = forwardRef<TunnelHandle, TunnelProps>(function Tunnel({ onFlyStar
         overlay.style.opacity = String(reduceMotion ? flightProgress : smoothstep(0.55, 1, flightProgress));
         if (flightProgress >= 1 && !navigated) {
           navigated = true;
-          navigateRef.current(flight.path);
+          navigateRef.current(flight.path, { state: { fromTunnel: true } });
         }
       } else {
         if (pointerInside) {
@@ -469,8 +469,8 @@ const Tunnel = forwardRef<TunnelHandle, TunnelProps>(function Tunnel({ onFlyStar
         style={{ background: BG }}
         aria-hidden="true"
       />
-      {/* Fades the screen to the page colour as you fly through a ring; sits above the intro text. */}
-      <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-20 opacity-0" style={{ background: PAGE_BG }} aria-hidden="true" />
+      {/* Whites the screen out as you fly through a ring; sits above the intro text. Root fades the light away once the page arrives. */}
+      <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-20 opacity-0" style={{ background: LIGHT }} aria-hidden="true" />
     </>
   );
 });

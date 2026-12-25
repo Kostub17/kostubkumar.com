@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Calendar, Award, Tag } from 'lucide-react';
+import PageHeader from './PageHeader';
 
 type QuestStatus = 'ACTIVE' | 'IN_PROGRESS' | 'COMPLETE' | 'QUEUED' | 'ONGOING';
 
@@ -85,51 +86,36 @@ const interests: Interest[] = [
 
 const statusStyles: Record<QuestStatus, { badge: string; node: string }> = {
   ACTIVE: {
-    badge: 'text-white border-[#b75f45] bg-[#b75f45]',
-    node: 'bg-[#b75f45] border-[#b75f45]',
+    badge: 'text-[#24231f] border-[#d4805f] bg-[#d4805f]',
+    node: 'bg-[#d4805f] border-[#d4805f]',
   },
   IN_PROGRESS: {
-    badge: 'text-[#56534b] border-[#d4cdbc] bg-[#eee8dc]',
-    node: 'bg-[#d4cdbc] border-[#d4cdbc]',
+    badge: 'text-[#e7e1d6] border-white/15 bg-[#24231f]/70',
+    node: 'bg-[#8a8377] border-[#8a8377]',
   },
   ONGOING: {
-    badge: 'text-[#56534b] border-[#d4cdbc] bg-[#eee8dc]',
-    node: 'bg-[#b75f45] border-[#b75f45]',
+    badge: 'text-[#e7e1d6] border-white/15 bg-[#24231f]/70',
+    node: 'bg-[#d4805f] border-[#d4805f]',
   },
   COMPLETE: {
-    badge: 'text-[#56534b] border-[#d4cdbc] bg-[#eee8dc]',
-    node: 'bg-[#aaa294] border-[#aaa294]',
+    badge: 'text-[#e7e1d6] border-white/15 bg-[#24231f]/70',
+    node: 'bg-[#a59e90] border-[#a59e90]',
   },
   QUEUED: {
-    badge: 'text-[#777268] border-[#ded7c9] bg-[#f8f5ef]',
-    node: 'bg-[#f8f5ef] border-[#d4cdbc]',
+    badge: 'text-[#a59e90] border-white/10 bg-[#24231f]/70',
+    node: 'bg-[#24231f] border-white/30',
   },
 };
 
 export default function Interests() {
   return (
-    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-6xl mx-auto">
-        <motion.h1
-          className="text-4xl sm:text-5xl font-bold mb-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Interests
-        </motion.h1>
-        <motion.p
-          className="text-lg text-neutral-400 mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          Things I'm leveling up outside of work and school.
-        </motion.p>
+        <PageHeader title="Interests" subtitle="Things I'm leveling up outside of work and school." />
 
         <div className="relative">
           {/* Vertical spine */}
-          <div className="absolute top-0 bottom-0 left-4 md:left-1/2 md:-translate-x-1/2 w-px bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-800" />
+          <div className="absolute top-0 bottom-0 left-4 md:left-1/2 md:-translate-x-1/2 w-px bg-gradient-to-b from-white/5 via-white/20 to-white/5" />
 
           <div className="space-y-12 md:space-y-16">
             {interests.map((quest, i) => {
@@ -148,7 +134,7 @@ export default function Interests() {
                   {/* Timeline node */}
                   <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 z-10">
                     <div
-                      className={`w-4 h-4 rounded-full border-2 ${styles.node} ring-4 ring-black`}
+                      className={`w-4 h-4 rounded-full border-2 ${styles.node} ring-4 ring-[#24231f]`}
                     />
                   </div>
 
@@ -160,8 +146,8 @@ export default function Interests() {
                         : 'md:pl-[calc(50%+2rem)]'
                     }`}
                   >
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:border-neutral-700 transition-all group">
-                      <div className="relative aspect-video bg-neutral-800 overflow-hidden">
+                    <div className="bg-[#2a2823] border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-[#d4805f]/40 hover:shadow-[0_18px_40px_rgba(0,0,0,.35)] group">
+                      <div className="relative aspect-video bg-[#33302a] overflow-hidden">
                         <img
                           src={quest.image}
                           alt={quest.title}
@@ -171,7 +157,7 @@ export default function Interests() {
                             (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
                           }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#2a2823] via-transparent to-transparent" />
                         <span
                           className={`absolute top-3 right-3 text-[10px] tracking-wider px-2 py-0.5 rounded border font-medium backdrop-blur-sm ${styles.badge}`}
                         >
@@ -180,25 +166,25 @@ export default function Interests() {
                       </div>
 
                       <div className="p-6">
-                        <div className="flex items-center gap-2 text-xs text-neutral-500 mb-3">
+                        <div className="flex items-center gap-2 text-xs text-[#8a8377] mb-3">
                           <Calendar size={12} />
                           <span className="font-mono tracking-wider">{quest.started}</span>
                         </div>
 
-                        <h2 className="text-xl font-semibold text-white mb-2 group-hover:text-gray-200 transition-colors">
+                        <h2 className="text-xl font-semibold text-[#f3efe7] mb-2">
                           {quest.title}
                         </h2>
-                        <p className="text-sm text-neutral-400 leading-relaxed mb-4">
+                        <p className="text-sm text-[#bdb5a6] leading-relaxed mb-4">
                           {quest.description}
                         </p>
 
                         {quest.rewards.length > 0 && (
                         <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                          <Award size={12} className="text-neutral-500" />
+                          <Award size={12} className="text-[#d4805f]" />
                           {quest.rewards.map((r) => (
                             <span
                               key={r}
-                              className="px-2 py-0.5 bg-neutral-950 border border-neutral-700 rounded-full text-[11px] text-neutral-200"
+                              className="px-2 py-0.5 bg-[#24231f] border border-white/10 rounded-full text-[11px] text-[#e7e1d6]"
                             >
                               {r}
                             </span>
@@ -206,12 +192,12 @@ export default function Interests() {
                         </div>
                       )}
 
-                        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-neutral-800/60">
-                          <Tag size={12} className="text-neutral-500" />
+                        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-white/10">
+                          <Tag size={12} className="text-[#8a8377]" />
                           {quest.tags.map((t) => (
                             <span
                               key={t}
-                              className="text-[11px] text-neutral-400"
+                              className="text-[11px] text-[#a59e90]"
                             >
                               #{t}
                             </span>
