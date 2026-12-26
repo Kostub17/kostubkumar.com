@@ -13,7 +13,7 @@ export const sitePages: SitePage[] = [
   { path: '/education', label: 'Education' },
   // Interests is hidden until the page is ready to ship. Uncomment to bring back its menu link and tunnel ring.
   // { path: '/interests', label: 'Interests' },
-  { path: '/resume', label: 'Résumé' },
+  { path: '/resume', label: 'Resume' },
   { path: '/contact', label: 'Contact' },
 ];
 

@@ -77,6 +77,25 @@ const certifications = [
   { name: 'Acoustic Guitar Grade 6 with Distinction', issuer: 'Trinity College', year: 'Jan 2022' },
 ];
 
+const skillGroups = [
+  {
+    title: 'Data',
+    skills: ['Python', 'SQL', 'Pandas', 'Numpy', 'Data Visualization', 'Matplotlib', 'Seaborn', 'Excel', 'Financial Modeling', 'Yahoo Finance', 'Bloomberg Terminal', 'Statistical analysis', 'Stock Backtesting'],
+  },
+  {
+    title: 'Machine learning & AI',
+    skills: ['PyTorch', 'Scikit-learn', 'LLM analysis', 'Natural language processing (NLP)', 'Cosine similarity', 'Text Embeddings', 'OpenRouter API', 'RAG Pipelines'],
+  },
+  {
+    title: 'Software development',
+    skills: ['TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'React', 'Next.js', 'NestJS', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'REST APIs', 'GraphQL', 'Streamlit'],
+  },
+  {
+    title: 'Tools & platforms',
+    skills: ['Git & GitHub', 'Docker', 'CI/CD', 'VS Code', 'Vercel', 'Railway', 'Postman', 'Power BI'],
+  },
+];
+
 export default function Education() {
   return (
     <div>
@@ -179,7 +198,7 @@ export default function Education() {
           </div>
         </section>
 
-        <section>
+        <section className="mb-16">
           <div className="mb-7">
             <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Certifications</h2>
           </div>
@@ -202,6 +221,37 @@ export default function Education() {
               </motion.article>
             ))}
           </div>
+        </section>
+
+        <section>
+          <div className="mb-7">
+            <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Skills</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {skillGroups.map((group, index) => (
+              <motion.article
+                key={group.title}
+                className="rounded-[24px] border border-white/10 bg-[#2a2823] p-5 transition-colors hover:border-[#d4805f]/40 sm:p-6"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+              >
+                <div className="mb-5 flex items-start justify-between gap-3">
+                  <h3 className="text-[15px] font-semibold leading-snug tracking-[-.02em] text-[#f3efe7]">{group.title}</h3>
+                  <span className="text-[11px] tabular-nums text-[#8a8377]">{String(group.skills.length).padStart(2, '0')}</span>
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[12px] leading-tight text-[#cfc7b8]">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </div>
+          <p className="mt-5 text-[12px] text-[#8a8377]">Tools and methods used across coursework, projects, and research.</p>
         </section>
       </div>
     </div>

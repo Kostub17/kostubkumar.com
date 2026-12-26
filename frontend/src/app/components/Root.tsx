@@ -80,8 +80,7 @@ export default function Root() {
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8">
           <div className={`relative flex items-center justify-between transition-all duration-300 ${scrolled && !isHome ? 'h-[72px]' : 'h-[84px]'}`}>
             <Link to="/" className="flex items-center gap-3 group" aria-label="Go to home">
-              <div className="h-10 w-10 rounded-[14px] bg-[#f3efe7] text-[#24231f] flex items-center justify-center text-[13px] font-semibold tracking-[-.06em] transition-transform group-hover:-rotate-3">KK</div>
-              <div className="hidden sm:block leading-tight">
+              <div className="leading-tight">
                 <div className="text-[15px] font-semibold tracking-[-.045em]">Kostub <span className="font-normal text-[#bdb5a6]">Kumar</span></div>
                 <div className="text-[10px] font-semibold uppercase tracking-[.14em] mt-1 text-[#a59e90]">Data science · Finance</div>
               </div>

@@ -44,7 +44,6 @@ export default function PageHeader({ title, subtitle, children }: PageHeaderProp
       <div className="relative max-w-3xl">
         <h1 className="text-[48px] font-semibold leading-[.98] tracking-[-.06em] text-[#f3efe7] sm:text-[70px]">
           {title}
-          <span className="text-[#d4805f]">.</span>
         </h1>
         <p className="mt-5 max-w-2xl text-[16px] leading-7 text-[#bdb5a6] sm:text-[18px]">{subtitle}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3 text-[12px] font-medium text-[#a59e90]">{children}</div>}
