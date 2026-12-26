@@ -1,28 +1,13 @@
 import { motion } from 'motion/react';
+import PageHeader from './PageHeader';
 
 export default function About() {
   return (
-    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-screen">
-      <motion.h1
-        className="text-4xl sm:text-5xl font-bold mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Resume
-      </motion.h1>
-
-      <motion.p
-        className="max-w-3xl text-neutral-400 mb-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-      >
-        View my resume below.
-      </motion.p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-screen">
+      <PageHeader title="Resume" subtitle="View my resume below." />
 
       <motion.div
-        className="rounded-3xl border border-neutral-800 overflow-hidden bg-neutral-950 shadow-[0_18px_50px_rgba(56,48,38,.10)]"
+        className="rounded-3xl border border-white/10 overflow-hidden bg-[#2a2823] shadow-[0_24px_60px_rgba(0,0,0,.35)]"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
@@ -34,10 +19,10 @@ export default function About() {
         />
       </motion.div>
 
-      <div className="mt-6 text-sm text-neutral-400">
+      <div className="mt-6 text-sm text-[#a59e90]">
         <p>
           If the resume does not appear, download it here:{' '}
-          <a href="/resume.pdf" className="text-white underline">
+          <a href="/resume.pdf" className="font-medium text-[#d4805f] underline underline-offset-4 hover:text-[#e39a7b]">
             Download Resume
           </a>
         </p>

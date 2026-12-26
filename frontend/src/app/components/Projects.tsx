@@ -2,6 +2,7 @@ import { ExternalLink, Github } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { getProjectImage } from '../projectImages';
+import PageHeader from './PageHeader';
 
 const categories = ['All', 'Software', 'ML/AI', 'Quantitative Research', 'Finance'] as const;
 type ProjectCategory = (typeof categories)[number];
@@ -63,27 +64,12 @@ export default function Projects() {
     : projects.filter((project) => getProjectCategories(project).includes(activeCategory));
 
   return (
-    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-6xl mx-auto">
-        <motion.h1
-          className="text-4xl sm:text-5xl font-bold mb-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Projects
-        </motion.h1>
-        <motion.p
-          className="text-lg text-neutral-400 mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          A showcase of my recent work and side projects
-        </motion.p>
+        <PageHeader title="Projects" subtitle="A showcase of my recent work and side projects" />
 
         {!loading && !error && projects.length > 0 && (
-          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-[#ded7c9] py-4" aria-label="Filter projects by category">
+          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-white/10 py-4" aria-label="Filter projects by category">
             {categories.map((category) => {
               const count = category === 'All'
                 ? projects.length
@@ -97,18 +83,18 @@ export default function Projects() {
                   aria-pressed={activeCategory === category}
                   className={`relative py-2 text-sm transition-colors ${
                     activeCategory === category
-                      ? 'font-semibold text-[#24231f]'
-                      : 'text-[#777268] hover:text-[#24231f]'
+                      ? 'font-semibold text-[#f3efe7]'
+                      : 'text-[#a59e90] hover:text-[#f3efe7]'
                   }`}
                 >
                   {category}
-                  <span className={`ml-2 text-[11px] tabular-nums ${activeCategory === category ? 'text-[#b75f45]' : 'text-[#aaa294]'}`}>
+                  <span className={`ml-2 text-[11px] tabular-nums ${activeCategory === category ? 'text-[#d4805f]' : 'text-[#8a8377]'}`}>
                     {String(count).padStart(2, '0')}
                   </span>
                   {activeCategory === category && (
                     <motion.span
                       layoutId="project-filter-indicator"
-                      className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-[#b75f45]"
+                      className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-[#d4805f]"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -148,23 +134,23 @@ export default function Projects() {
         <div className="grid md:grid-cols-2 gap-8">
           {loading ? (
             <div className="col-span-full text-center py-12">
-              <div className="text-neutral-400">Loading projects...</div>
+              <div className="text-[#a59e90]">Loading projects...</div>
             </div>
           ) : error ? (
             <div className="col-span-full text-center py-12">
-              <div className="text-red-400 mb-4">Error loading projects: {error}</div>
-              <div className="text-neutral-400 text-sm">
+              <div className="text-[#e8806a] mb-4">Error loading projects: {error}</div>
+              <div className="text-[#a59e90] text-sm">
                 Make sure your backend is running and VITE_API_URL is configured in your .env file.
               </div>
             </div>
           ) : projects.length === 0 ? (
             <div className="col-span-full text-center py-12">
-              <div className="text-neutral-400">No projects found.</div>
+              <div className="text-[#a59e90]">No projects found.</div>
             </div>
           ) : filteredProjects.length === 0 ? (
-            <div className="col-span-full rounded-2xl border border-[#ded7c9] bg-[#f8f5ef] px-6 py-12 text-center">
-              <p className="font-medium text-[#45443f]">No projects in this category yet.</p>
-              <button type="button" onClick={() => setActiveCategory('All')} className="mt-3 text-sm font-semibold text-[#b75f45] hover:text-[#8f452f]">
+            <div className="col-span-full rounded-2xl border border-white/10 bg-[#2a2823] px-6 py-12 text-center">
+              <p className="font-medium text-[#e7e1d6]">No projects in this category yet.</p>
+              <button type="button" onClick={() => setActiveCategory('All')} className="mt-3 text-sm font-semibold text-[#d4805f] hover:text-[#e39a7b]">
                 Show all projects
               </button>
             </div>
@@ -172,7 +158,7 @@ export default function Projects() {
             filteredProjects.map((project, index) => (
               <motion.div
                 key={project.title}
-                className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:border-neutral-700 transition-all"
+                className="bg-[#2a2823] border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-[#d4805f]/40 hover:shadow-[0_18px_40px_rgba(0,0,0,.35)]"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -180,7 +166,7 @@ export default function Projects() {
                 onHoverEnd={() => setHoveredProject(null)}
               >
 
-              <div className="relative h-48 bg-neutral-800 overflow-hidden">
+              <div className="relative h-48 bg-[#33302a] overflow-hidden">
                 <motion.img
                   src={getProjectImage(project.title, project.image)}
                   alt={project.title}
@@ -188,39 +174,39 @@ export default function Projects() {
                   animate={{ scale: hoveredProject === index ? 1.1 : 1 }}
                   transition={{ duration: 0.3 }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2a2823] via-transparent to-transparent opacity-80"></div>
               </div>
 
               <div className="p-6 relative z-10">
-                <h2 className="text-2xl font-semibold text-white mb-3 group-hover:text-gray-300 transition-colors">
+                <h2 className="text-2xl font-semibold text-[#f3efe7] mb-3">
                   {project.title}
                 </h2>
                 <div className="mb-3 flex flex-wrap gap-2">
                   {getProjectCategories(project).map((category) => (
-                    <span key={category} className="rounded-full bg-[#eee8dc] px-3 py-1 text-[11px] font-medium text-[#8f513f]">
+                    <span key={category} className="rounded-full bg-[#d4805f]/10 px-3 py-1 text-[11px] font-medium text-[#e39a7b]">
                       {category}
                     </span>
                   ))}
                 </div>
-                <p className="text-neutral-400 mb-4 leading-relaxed">
+                <p className="text-[#bdb5a6] mb-4 leading-relaxed">
                   {project.description}
                 </p>
 
                 <div className="mb-4">
-                  <h3 className="font-semibold text-white mb-2 text-sm flex items-center gap-2">
-                    <div className="w-1 h-3 bg-gradient-to-b from-white to-gray-300 rounded-full"></div>
+                  <h3 className="font-semibold text-[#f3efe7] mb-2 text-sm flex items-center gap-2">
+                    <div className="w-1 h-3 bg-[#d4805f] rounded-full"></div>
                     Key Features:
                   </h3>
                   <ul className="space-y-1">
                     {project.highlights.map((highlight, i) => (
                       <motion.li
                         key={i}
-                        className="text-neutral-400 text-sm flex items-start"
+                        className="text-[#bdb5a6] text-sm flex items-start"
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 + i * 0.05 }}
                       >
-                        <span className="text-white mr-2">▸</span>
+                        <span className="text-[#d4805f] mr-2">▸</span>
                         <span>{highlight}</span>
                       </motion.li>
                     ))}
@@ -232,7 +218,7 @@ export default function Projects() {
                     {project.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 bg-neutral-800 border border-neutral-700 text-neutral-300 rounded-full text-sm"
+                        className="px-3 py-1 bg-white/[.04] border border-white/10 text-[#cfc7b8] rounded-full text-sm"
                       >
                         {tech}
                       </span>
@@ -240,12 +226,12 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="flex gap-4 pt-4 border-t border-neutral-800">
+                <div className="flex gap-4 pt-4 border-t border-white/10">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-400 hover:text-white hover:border-gray-600 transition-all"
+                    className="flex items-center gap-2 px-4 py-2 border border-white/15 rounded-lg text-[#cfc7b8] hover:text-[#f3efe7] hover:border-white/30 transition-all"
                   >
                     <Github size={18} />
                     <span className="text-sm">Code</span>
@@ -255,7 +241,7 @@ export default function Projects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-700 rounded-lg text-white hover:bg-gray-600 transition-all"
+                      className="flex items-center gap-2 px-4 py-2 bg-[#f3efe7] rounded-lg text-[#24231f] font-medium hover:bg-white transition-all"
                     >
                       <ExternalLink size={18} />
                       <span className="text-sm">Live Demo</span>

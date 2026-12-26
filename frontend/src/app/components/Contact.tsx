@@ -1,6 +1,7 @@
 import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, MessageCircle, Clock, CheckCircle2, Instagram } from 'lucide-react';
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import PageHeader from './PageHeader';
 
 export default function Contact() {
     const [formData, setFormData] = useState({
@@ -46,27 +47,18 @@ export default function Contact() {
     });
     };
 
-  return (
-    <div className="portfolio-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-5xl mx-auto">
-        <motion.h1
-          className="text-4xl sm:text-5xl font-bold mb-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Contact Me
-        </motion.h1>
-        <motion.p
-          className="text-lg text-neutral-400 mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          Feel free to reach out for project inquiries, collaborations, or just to say hello!
-        </motion.p>
+  const fieldClass = (field: string) =>
+    `w-full px-4 py-3 bg-[#24231f] border text-[#f3efe7] placeholder:text-[#8a8377] rounded-lg focus:outline-none transition-all ${
+      focusedField === field ? 'border-[#d4805f] ring-2 ring-[#d4805f]/20' : 'border-white/10'
+    }`;
 
-        
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-5xl mx-auto">
+        <PageHeader
+          title="Contact Me"
+          subtitle="Feel free to reach out for project inquiries, collaborations, or just to say hello!"
+        />
 
         <div className="grid lg:grid-cols-3 gap-8">
           <motion.div
@@ -75,13 +67,13 @@ export default function Contact() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <form onSubmit={handleSubmit} className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8">
+            <form onSubmit={handleSubmit} className="bg-[#2a2823] border border-white/10 rounded-2xl p-8">
               <div>
                 <div className="grid sm:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-sm font-medium text-white mb-2"
+                      className="block text-sm font-medium text-[#e7e1d6] mb-2"
                     >
                       Your Name
                     </label>
@@ -94,16 +86,14 @@ export default function Contact() {
                       onFocus={() => setFocusedField('name')}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className={`w-full px-4 py-3 bg-neutral-800 border text-white rounded-lg focus:outline-none transition-all ${
-                        focusedField === 'name' ? 'border-gray-500 ring-2 ring-gray-500/20' : 'border-neutral-700'
-                      }`}
+                      className={fieldClass('name')}
                       placeholder="John Doe"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-white mb-2"
+                      className="block text-sm font-medium text-[#e7e1d6] mb-2"
                     >
                       Email Address
                     </label>
@@ -116,9 +106,7 @@ export default function Contact() {
                       onFocus={() => setFocusedField('email')}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className={`w-full px-4 py-3 bg-neutral-800 border text-white rounded-lg focus:outline-none transition-all ${
-                        focusedField === 'email' ? 'border-gray-500 ring-2 ring-gray-500/20' : 'border-neutral-700'
-                      }`}
+                      className={fieldClass('email')}
                       placeholder="john@example.com"
                     />
                   </div>
@@ -127,7 +115,7 @@ export default function Contact() {
                 <div className="mb-6">
                   <label
                     htmlFor="subject"
-                    className="block text-sm font-medium text-white mb-2"
+                    className="block text-sm font-medium text-[#e7e1d6] mb-2"
                   >
                     Subject
                   </label>
@@ -140,9 +128,7 @@ export default function Contact() {
                     onFocus={() => setFocusedField('subject')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className={`w-full px-4 py-3 bg-neutral-800 border text-white rounded-lg focus:outline-none transition-all ${
-                      focusedField === 'subject' ? 'border-gray-500 ring-2 ring-gray-500/20' : 'border-neutral-700'
-                    }`}
+                    className={fieldClass('subject')}
                     placeholder="Project Collaboration"
                   />
                 </div>
@@ -150,7 +136,7 @@ export default function Contact() {
                 <div className="mb-6">
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-white mb-2"
+                    className="block text-sm font-medium text-[#e7e1d6] mb-2"
                   >
                     Message
                   </label>
@@ -163,21 +149,32 @@ export default function Contact() {
                     onBlur={() => setFocusedField(null)}
                     required
                     rows={6}
-                    className={`w-full px-4 py-3 bg-neutral-800 border text-white rounded-lg focus:outline-none resize-none transition-all ${
-                      focusedField === 'message' ? 'border-gray-500 ring-2 ring-gray-500/20' : 'border-neutral-700'
-                    }`}
+                    className={`${fieldClass('message')} resize-none`}
                     placeholder="Tell me about your project or inquiry..."
                   />
                 </div>
 
-                <motion.button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-all flex items-center justify-center gap-2"
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Send size={18} />
-                  Send Message
-                </motion.button>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <motion.button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="w-full sm:w-auto px-8 py-3 bg-[#f3efe7] text-[#24231f] font-medium rounded-lg hover:bg-white transition-all flex items-center justify-center gap-2 disabled:cursor-wait disabled:opacity-70"
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Send size={18} />
+                    {status === 'loading' ? 'Sending…' : 'Send Message'}
+                  </motion.button>
+                  <p role="status" className="text-sm">
+                    {status === 'success' && (
+                      <span className="flex items-center gap-2 text-[#9fc79a]">
+                        <CheckCircle2 size={16} /> Thanks! Your message is on its way.
+                      </span>
+                    )}
+                    {status === 'error' && (
+                      <span className="text-[#e8806a]">Something went wrong. Please try again, or email me directly.</span>
+                    )}
+                  </p>
+                </div>
               </div>
             </form>
           </motion.div>
@@ -188,24 +185,24 @@ export default function Contact() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
-              <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <div className="w-1 h-5 bg-white rounded-full"></div>
+            <div className="bg-[#2a2823] border border-white/10 rounded-2xl p-6">
+              <h2 className="text-xl font-semibold text-[#f3efe7] mb-4 flex items-center gap-2">
+                <div className="w-1 h-5 bg-[#d4805f] rounded-full"></div>
                 Contact Information
               </h2>
               <div className="space-y-4">
                 <motion.div
-                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#eee8dc] transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-white/[.04] transition-colors"
                   whileHover={{ x: 5 }}
                 >
-                  <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
-                    <Mail className="text-white" size={20} />
+                  <div className="p-2 bg-white/5 rounded-lg border border-white/10">
+                    <Mail className="text-[#d4805f]" size={20} />
                   </div>
                   <div>
-                    <p className="font-medium text-white">Email</p>
+                    <p className="font-medium text-[#f3efe7]">Email</p>
                     <a
                       href="mailto:kostubk@gmail.com"
-                      className="text-neutral-400 hover:text-white transition-colors"
+                      className="text-[#a59e90] hover:text-[#f3efe7] transition-colors"
                     >
                       kostubk@gmail.com
                     </a>
@@ -213,17 +210,17 @@ export default function Contact() {
                 </motion.div>
 
                 <motion.div
-                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#eee8dc] transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-white/[.04] transition-colors"
                   whileHover={{ x: 5 }}
                 >
-                  <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
-                    <Phone className="text-gray-400" size={20} />
+                  <div className="p-2 bg-white/5 rounded-lg border border-white/10">
+                    <Phone className="text-[#d4805f]" size={20} />
                   </div>
                   <div>
-                    <p className="font-medium text-white">Phone</p>
+                    <p className="font-medium text-[#f3efe7]">Phone</p>
                     <a
                       href="tel:+14436661624"
-                      className="text-neutral-400 hover:text-gray-300 transition-colors"
+                      className="text-[#a59e90] hover:text-[#f3efe7] transition-colors"
                     >
                       +1 (443) 666-1624
                     </a>
@@ -231,15 +228,15 @@ export default function Contact() {
                 </motion.div>
 
                 <motion.div
-                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#eee8dc] transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg hover:bg-white/[.04] transition-colors"
                   whileHover={{ x: 5 }}
                 >
-                  <div className="p-2 bg-gradient-to-br from-gray-950 to-gray-900 rounded-lg border border-gray-800">
-                    <MapPin className="text-white" size={20} />
+                  <div className="p-2 bg-white/5 rounded-lg border border-white/10">
+                    <MapPin className="text-[#d4805f]" size={20} />
                   </div>
                   <div>
-                    <p className="font-medium text-white">Location</p>
-                    <p className="text-neutral-400">
+                    <p className="font-medium text-[#f3efe7]">Location</p>
+                    <p className="text-[#a59e90]">
                       Boston, MA + Garnet Valley, PA
                     </p>
                   </div>
@@ -247,9 +244,9 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
-              <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <div className="w-1 h-5 bg-white rounded-full"></div>
+            <div className="bg-[#2a2823] border border-white/10 rounded-2xl p-6">
+              <h2 className="text-xl font-semibold text-[#f3efe7] mb-4 flex items-center gap-2">
+                <div className="w-1 h-5 bg-[#d4805f] rounded-full"></div>
                 Connect With Me
               </h2>
               <div className="space-y-3">
@@ -257,28 +254,28 @@ export default function Contact() {
                   href="https://github.com/Kostub17/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:bg-[#eee8dc] hover:border-neutral-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-white/[.03] border border-white/10 rounded-lg hover:bg-white/[.06] hover:border-[#d4805f]/40 transition-all"
                 >
-                  <Github className="text-neutral-400" size={24} />
-                  <span className="text-white">GitHub</span>
+                  <Github className="text-[#a59e90]" size={24} />
+                  <span className="text-[#f3efe7]">GitHub</span>
                 </motion.a>
                 <motion.a
                   href="https://linkedin.com/in/kostubkumar/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:bg-[#eee8dc] hover:border-neutral-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-white/[.03] border border-white/10 rounded-lg hover:bg-white/[.06] hover:border-[#d4805f]/40 transition-all"
                 >
-                  <Linkedin className="text-neutral-400" size={24} />
-                  <span className="text-white">LinkedIn</span>
+                  <Linkedin className="text-[#a59e90]" size={24} />
+                  <span className="text-[#f3efe7]">LinkedIn</span>
                 </motion.a>
                 <motion.a
                   href="https://instagram.com/kostub_kumar/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-neutral-800 border border-neutral-700 rounded-lg hover:bg-[#eee8dc] hover:border-neutral-600 transition-all"
+                  className="flex items-center gap-3 p-3 bg-white/[.03] border border-white/10 rounded-lg hover:bg-white/[.06] hover:border-[#d4805f]/40 transition-all"
                 >
-                  <Instagram className="text-neutral-400" size={24} />
-                  <span className="text-white">Instagram</span>
+                  <Instagram className="text-[#a59e90]" size={24} />
+                  <span className="text-[#f3efe7]">Instagram</span>
                 </motion.a>
               </div>
             </div>

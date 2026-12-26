@@ -1,334 +1,48 @@
-import { Link } from 'react-router';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Github, Linkedin, Mail } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useState } from 'react';
-import { getProjectImage } from '../projectImages';
-
-const interests = ['Data science', 'ML Modeling', 'AI Engineering', 'Fintech', 'Quantitative research'];
-const skillGroups = [
-  {
-    title: 'Data',
-    skills: ['Python', 'SQL', 'Pandas', 'Numpy', 'Data Visualization', 'Matplotlib', 'Seaborn', 'Excel', 'Financial Modeling', 'Yahoo Finance', 'Bloomberg Terminal', 'Statistical analysis', 'Stock Backtesting'],
-  },
-  {
-    title: 'Machine learning & AI',
-    skills: [ 'PyTorch', 'Scikit-learn', 'LLM analysis', 'Natural language processing(NLP)', 'Cosine similarity', 'Text Embeddings', 'Cosine Similarity', 'OpenRouter API', 'RAG Pipelines'],
-  },
-  {
-    title: 'Software development',
-    skills: ['TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'React', 'Next.js', 'NestJS', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'REST APIs', 'GraphQL', 'Streamlit'],
-  },
-  {
-    title: 'Tools & platforms',
-    skills: ['Git & GitHub', 'Docker', 'CI/CD', 'VS Code', 'Vercel', 'Railway', 'Postman', 'Power BI'],
-  },
-];
-
-interface Project {
-  title: string;
-  description: string;
-  image: string;
-  github: string;
-  demo: string | null;
-  technologies: string[];
-  highlights: string[];
-}
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useOutletContext } from 'react-router';
+import { motion } from 'motion/react';
+import { Target } from 'lucide-react';
+import Tunnel, { type TunnelHandle } from './Tunnel';
+import type { RootOutletContext } from '../navigation';
 
 export default function Home() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [activeProject, setActiveProject] = useState(0);
-  const [projectsLoading, setProjectsLoading] = useState(true);
-  const [projectsError, setProjectsError] = useState<string | null>(null);
+  const tunnelRef = useRef<TunnelHandle>(null);
+  const { setTunnelFly } = useOutletContext<RootOutletContext>();
+  const [leaving, setLeaving] = useState(false);
 
+  // While Home is showing, the header links fly through the tunnel too.
   useEffect(() => {
-    const apiUrl = import.meta.env.VITE_API_URL;
-    if (!apiUrl) {
-      setProjectsError('Project list is not configured right now.');
-      setProjectsLoading(false);
-      return;
-    }
+    setTunnelFly((path) => tunnelRef.current?.flyTo(path) ?? false);
+    return () => setTunnelFly(null);
+  }, [setTunnelFly]);
 
-    const controller = new AbortController();
-    fetch(`${apiUrl}/projects`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Could not load projects (HTTP ${response.status}).`);
-        }
-        return response.json() as Promise<Project[]>;
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) {
-          throw new Error('The project list returned an unexpected response.');
-        }
-        setProjects(data);
-        setProjectsLoading(false);
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        setProjectsError(error instanceof Error ? error.message : 'Could not load projects.');
-        setProjectsLoading(false);
-      });
-
-    return () => controller.abort();
-  }, []);
-
-  useEffect(() => {
-    if (projects.length < 2) return;
-
-    const interval = window.setInterval(() => {
-      setActiveProject((current) => (current + 1) % projects.length);
-    }, 6000);
-
-    return () => window.clearInterval(interval);
-  }, [projects.length]);
-
-  const showProject = (index: number) => {
-    setActiveProject((current) => (current + index + projects.length) % projects.length);
-  };
-
-  const project = projects[activeProject];
+  const handleFlyStart = useCallback(() => setLeaving(true), []);
 
   return (
-    <div className="overflow-hidden">
-      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-8 lg:py-14">
-        <div className="grid lg:grid-cols-[1.12fr_.88fr] gap-8 lg:gap-12 items-start">
-          <motion.div
-            className="min-h-[560px] lg:min-h-[640px] rounded-[32px] bg-[#ebe4d7] border border-[#ddd5c5] p-7 sm:p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
-          >
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#d5cbb8]" />
-            <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full border border-[#d5cbb8]" />
+    <section className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-[#24231f] text-[#f3efe7]">
+      <Tunnel ref={tunnelRef} onFlyStart={handleFlyStart} />
 
-            <div className="relative z-10 flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[.16em] text-[#777268]">
-              <span className="h-2 w-2 rounded-full bg-[#b75f45] shadow-[0_0_0_5px_rgba(183,95,69,.10)]" />
-              Northeastern University · Class of 2029
-            </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_54%,transparent_40%,rgba(18,17,15,.5)_100%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#24231f]/85 via-[#24231f]/45 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-[#24231f]/80 via-[#24231f]/35 to-transparent" />
 
-            <div className="relative z-10 max-w-[760px] py-12">
-              <motion.h1
-                className="text-[54px] sm:text-[72px] lg:text-[88px] leading-[.91] tracking-[-.065em] font-semibold"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.12 }}
-              >
-                Hi, I'm<br />
-                <span className="font-semibold tracking-[-.055em] text-[#b75f45]">Kostub Kumar</span>
-              </motion.h1>
-              <motion.p
-                className="mt-8 max-w-[580px] text-[17px] sm:text-[19px] leading-relaxed text-[#656159]"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.24 }}
-              >
-                A Data Science and Finance student turning complex data into thoughtful products, research, and real-world decisions.
-              </motion.p>
-            </div>
-
-            <motion.div
-              className="relative z-10 flex flex-wrap items-center gap-3"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.34 }}
-            >
-              <Link to="/projects" className="h-13 px-5 pr-2 rounded-full bg-[#24231f] text-white flex items-center gap-5 text-[14px] font-semibold hover:bg-[#35342f] transition-colors">
-                Explore my work
-                <span className="h-9 w-9 rounded-full bg-[#f3efe7] text-[#24231f] flex items-center justify-center"><ArrowUpRight size={17} /></span>
-              </Link>
-              <Link to="/resume" className="h-13 px-5 rounded-full border border-[#cbc2b2] text-[14px] font-semibold flex items-center hover:bg-[#f8f5ef] transition-colors">View résumé</Link>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] border border-[#ded7c9] bg-[#f8f5ef]/70 p-4 sm:p-5 lg:mt-16 lg:max-w-[520px] lg:justify-self-end"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
-          >
-            <div className="mb-3 flex items-center justify-between px-1">
-              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.15em] text-[#777268]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#b75f45]" />
-                Featured work
-              </p>
-              {project && projects.length > 1 && (
-                <span className="text-[11px] tabular-nums text-[#9a9386]">
-                  {String(activeProject + 1).padStart(2, '0')} <span className="text-[#c2b9aa]">/</span> {String(projects.length).padStart(2, '0')}
-                </span>
-              )}
-            </div>
-
-            <div className="relative h-[160px] sm:h-[180px] shrink-0 overflow-hidden rounded-[18px] bg-[#ebe4d7]">
-              {project && (
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={project.title}
-                    src={getProjectImage(project.title, project.image)}
-                    alt={`${project.title} project preview`}
-                    className="absolute inset-0 h-full w-full object-cover"
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                    onError={(event) => {
-                      event.currentTarget.style.visibility = 'hidden';
-                    }}
-                  />
-                </AnimatePresence>
-              )}
-            </div>
-
-            <div className="flex flex-col px-1 pt-4">
-              {projectsLoading ? (
-                <div className="py-8 text-sm text-[#777268]" role="status">Loading featured projects…</div>
-              ) : projectsError ? (
-                <div className="py-3">
-                  <h2 className="text-xl font-semibold tracking-[-.04em]">Projects are taking a moment.</h2>
-                  <p className="mt-2 text-sm leading-6 text-[#777268]">{projectsError}</p>
-                </div>
-              ) : project ? (
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={project.title}
-                    className="flex flex-col"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <h2 className="text-[21px] sm:text-[23px] leading-tight font-semibold tracking-[-.04em]">{project.title}</h2>
-                    <p className="mt-2.5 text-[13px] leading-5 text-[#777268] line-clamp-3">{project.description}</p>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 2).map((technology) => (
-                        <span key={technology} className="rounded-md bg-[#eee8dc] px-2.5 py-1 text-[10px] text-[#656159]">{technology}</span>
-                      ))}
-                      {project.technologies.length > 3 && (
-                        <span className="rounded-md bg-[#eee8dc] px-2.5 py-1 text-[10px] text-[#656159]">+{project.technologies.length - 2}</span>
-                      )}
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#e7e1d7] pt-3">
-                      <div className="flex gap-2">
-                        {project.github && (
-                          <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-[12px] font-semibold text-[#45443f] hover:bg-[#eee8dc] transition-colors">
-                            <Github size={14} /> Code
-                          </a>
-                        )}
-                        {project.demo && (
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-2 rounded-full bg-[#b75f45] px-3.5 text-[11px] font-semibold text-white hover:bg-[#a95138] transition-colors">
-                            Demo <ExternalLink size={13} />
-                          </a>
-                        )}
-                      </div>
-                      {projects.length > 1 && (
-                        <div className="flex items-center gap-1.5">
-                          <button type="button" onClick={() => showProject(-1)} aria-label="Previous featured project" className="h-8 w-8 rounded-full flex items-center justify-center text-[#777268] hover:bg-[#eee8dc] hover:text-[#24231f] transition-colors"><ChevronLeft size={16} /></button>
-                          <button type="button" onClick={() => showProject(1)} aria-label="Next featured project" className="h-8 w-8 rounded-full flex items-center justify-center text-[#777268] hover:bg-[#eee8dc] hover:text-[#24231f] transition-colors"><ChevronRight size={16} /></button>
-                        </div>
-                      )}
-                    </div>
-                    {projects.length > 1 && (
-                      <div className="mt-3 flex gap-1.5" aria-label="Choose featured project">
-                        {projects.map((item, index) => (
-                          <button
-                            key={item.title}
-                            type="button"
-                            onClick={() => setActiveProject(index)}
-                            aria-label={`Show ${item.title}`}
-                            aria-current={index === activeProject ? 'true' : undefined}
-                            className={`h-1.5 rounded-full transition-all ${index === activeProject ? 'w-7 bg-[#b75f45]' : 'w-1.5 bg-[#d4cdbc] hover:bg-[#b9af9f]'}`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              ) : (
-                <div className="flex flex-1 flex-col justify-center">
-                  <p className="text-sm text-[#777268]">No featured projects available yet.</p>
-                </div>
-              )}
-              <Link to="/projects" className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a8377] hover:text-[#b75f45] transition-colors">
-                View all projects <ArrowRight size={14} />
-              </Link>
-            </div>
-          </motion.div>
+      <motion.div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10"
+        initial={{ opacity: 0, y: 24 }}
+        animate={leaving ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
+        transition={{ duration: leaving ? 0.35 : 0.8, delay: leaving ? 0 : 0.2, ease: 'easeOut' }}
+      >
+        <div className="mx-auto max-w-[1380px] px-5 pb-10 sm:px-8 sm:pb-14 lg:pb-16">
+          <h1 className="text-[clamp(3.1rem,7.4vw,6rem)] font-semibold leading-[.92] tracking-[-.07em]">Kostub Kumar</h1>
+          <p className="mt-5 max-w-[540px] text-[16px] leading-relaxed text-[#e7e1d6] sm:text-[19px]">
+            A Data Science and Finance student turning complex data into thoughtful products, research, and real-world decisions.
+          </p>
+          <p className="mt-6 flex items-center gap-2.5 text-[13px] text-[#bdb5a6] sm:text-[14px]">
+            <Target size={17} className="shrink-0 text-[#d4805f]" aria-hidden="true" />
+            Each ring ahead is a page. Pick one to fly there, or scroll to move through the tunnel.
+          </p>
         </div>
-      </section>
-
-      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
-        <div className="grid lg:grid-cols-[.7fr_1.3fr] gap-10 lg:gap-16">
-          <div>
-            <p className="text-[12px] uppercase tracking-[.18em] font-semibold text-[#b75f45] mb-5">01 · About</p>
-            <h2 className="text-[38px] sm:text-[52px] leading-[1] tracking-[-.045em] font-semibold">A little<br />about me.</h2>
-          </div>
-          <div>
-            <p className="text-[24px] sm:text-[32px] leading-[1.35] tracking-[-.025em] text-[#45443f]">
-              I'm a Northeastern student Majoring in Data Science and Finance. I'm interested to work in <span className="font-semibold tracking-[-.055em] text-[#b75f45]">Data Driven work</span> specializing in Machine Learning and AI. My work also spans fintech, quantitative reasoning, and full-stack development.
-            </p>
-            {/*
-            <p className="mt-8 max-w-[760px] text-[16px] leading-7 text-[#777268]">
-              Away from the screen, you'll find me on a tennis court or basketball court, in the gym, playing guitar, or helping build community through UTSAV at Northeastern.
-            </p>
-            */}
-            <div className="mt-9 flex flex-wrap gap-2">
-              {interests.map((item) => <span key={item} className="rounded-full border border-[#d4cdbc] px-4 py-2 text-[13px] text-[#656159]">{item}</span>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-[#dad4c7]">
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-20">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-[12px] uppercase tracking-[.18em] font-semibold text-[#b75f45] mb-5">02 · Toolkit</p>
-              <h2 className="text-[38px] sm:text-[52px] leading-none tracking-[-.045em] font-semibold">A broad toolkit,<br className="hidden sm:block" /> built by doing.</h2>
-            </div>
-            <Link to="/experience" className="group flex items-center gap-2 text-[14px] font-semibold">More about my experience <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></Link>
-          </div>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {skillGroups.map((group, index) => (
-              <motion.div
-                key={group.title}
-                className="rounded-[24px] border border-[#d4cdbc] bg-[#f8f5ef] p-5 sm:p-6"
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-              >
-                <div className="flex items-start justify-between gap-3 mb-5">
-                  <h3 className="text-[15px] leading-snug font-semibold tracking-[-.02em]">{group.title}</h3>
-                  <span className="text-[11px] tabular-nums text-[#aaa294]">{String(group.skills.length).padStart(2, '0')}</span>
-                </div>
-                <ul className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <li key={skill} className="rounded-lg border border-[#e1dbd0] bg-[#f3efe7] px-2.5 py-1.5 text-[12px] leading-tight text-[#656159]">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-          <p className="mt-5 text-[12px] text-[#8a8377]">Tools and methods used across coursework, projects, and research.</p>
-        </div>
-      </section>
-
-      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
-        <div className="rounded-[32px] bg-[#24231f] text-[#f8f5ef] p-7 sm:p-10 lg:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-          <div>
-            <p className="text-[12px] uppercase tracking-[.18em] text-[#cfc7b8] mb-5">03 · Contact</p>
-            <h2 className="max-w-[760px] text-[42px] sm:text-[64px] leading-[.98] tracking-[-.055em] font-semibold">Have a project or<br />idea in mind?</h2>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a href="mailto:kostubk@gmail.com" className="h-13 px-5 rounded-full bg-[#b75f45] flex items-center gap-3 text-[14px] font-semibold"><Mail size={17} /> Send an email</a>
-            <a href="https://linkedin.com/in/kostub-kumar" target="_blank" rel="noreferrer" className="h-13 px-5 rounded-full border border-white/20 flex items-center gap-3 text-[14px] font-semibold"><Linkedin size={17} /> LinkedIn</a>
-            <a href="https://github.com/Kostub17" target="_blank" rel="noreferrer" className="h-13 w-13 rounded-full border border-white/20 flex items-center justify-center" aria-label="GitHub"><Github size={18} /></a>
-          </div>
-        </div>
-      </section>
-    </div>
+      </motion.div>
+    </section>
   );
 }

@@ -1,5 +1,6 @@
 import { Briefcase, Calendar, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import PageHeader, { HeaderChip } from './PageHeader';
 
 const workExperiences = [
   {
@@ -97,55 +98,60 @@ function ExperienceCard({
 }) {
   return (
     <motion.article
-      className="group relative overflow-hidden rounded-[26px] border border-[#ded7c9] bg-[#f8f5ef] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9b9a5] hover:shadow-[0_18px_40px_rgba(56,48,38,.08)]"
+      className="group relative overflow-hidden rounded-[26px] border border-white/10 bg-[#2a2823] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#d4805f]/40 hover:shadow-[0_18px_40px_rgba(0,0,0,.35)]"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
     >
-      <div className="absolute right-0 top-0 h-28 w-28 rounded-bl-[80px] bg-[#eee8dc] transition-colors group-hover:bg-[#e8ddce]" />
+      <div aria-hidden="true" className="absolute -right-14 -top-14 h-40 w-40 rounded-full border border-white/[.07] transition-colors group-hover:border-[#d4805f]/25" />
+      <div aria-hidden="true" className="absolute -right-4 -top-4 h-20 w-20 rounded-full border border-white/[.07] transition-colors group-hover:border-[#d4805f]/25" />
       <div className="relative">
         <div className="mb-7 flex items-center justify-between">
-          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#ebe4d7] text-[#9c583f]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-white/5 text-[#d4805f]">
             <Briefcase size={18} />
           </span>
-          <span className="text-[12px] font-semibold tracking-[.14em] text-[#aaa294]">
+          <span className="text-[12px] font-semibold tracking-[.14em] text-[#8a8377]">
             {String(index + 1).padStart(2, '0')}
           </span>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 className="text-[23px] font-semibold leading-tight tracking-[-.04em] text-[#24231f]">
+            <h3 className="text-[23px] font-semibold leading-tight tracking-[-.04em] text-[#f3efe7]">
               {experience.title}
             </h3>
-            <p className="mt-1.5 text-[14px] font-medium leading-snug text-[#8f513f]">
+            <p className="mt-1.5 text-[14px] font-medium leading-snug text-[#d4805f]">
               {experience.company}
             </p>
           </div>
-          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#ded7c9] bg-[#f3efe7] px-3 py-1.5 text-[11px] font-medium text-[#777268]">
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 text-[11px] font-medium text-[#a59e90]">
             <Calendar size={13} />
             {experience.period}
           </span>
         </div>
 
-        <p className="mt-5 text-[14px] leading-6 text-[#656159]">
-          {experience.description}
-        </p>
-
-        <div className="mt-6 border-t border-[#e7e1d7] pt-5">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.16em] text-[#9a9386]">
-            Highlights
+        {experience.description && (
+          <p className="mt-5 text-[14px] leading-6 text-[#bdb5a6]">
+            {experience.description}
           </p>
-          <ul className="space-y-2.5">
-            {experience.achievements.map((achievement) => (
-              <li key={achievement} className="flex items-start gap-2.5 text-[13px] leading-5 text-[#45443f]">
-                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b75f45]" />
-                {achievement}
-              </li>
-            ))}
-          </ul>
-        </div>
+        )}
+
+        {experience.achievements.length > 0 && (
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.16em] text-[#8a8377]">
+              Highlights
+            </p>
+            <ul className="space-y-2.5">
+              {experience.achievements.map((achievement) => (
+                <li key={achievement} className="flex items-start gap-2.5 text-[13px] leading-5 text-[#d9d2c5]">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4805f]" />
+                  {achievement}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </motion.article>
   );
@@ -153,36 +159,21 @@ function ExperienceCard({
 
 export default function Experience() {
   return (
-    <div className="portfolio-page">
+    <div>
       <div className="mx-auto max-w-[1380px] px-5 py-10 sm:px-8 sm:py-14">
-        <motion.header
-          className="relative mb-16 overflow-hidden rounded-[32px] border border-[#ddd5c5] bg-[#ebe4d7] px-7 py-10 sm:px-12 sm:py-14"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+        <PageHeader
+          title="Experience"
+          subtitle="Roles and projects that have shaped how I think, build, and work with people."
         >
-          <div className="absolute -right-12 -top-32 h-72 w-72 rounded-full border border-[#d5cbb8]" />
-          <div className="absolute -right-2 -top-20 h-52 w-52 rounded-full border border-[#d5cbb8]" />
-          <div className="relative max-w-3xl">
-            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[.2em] text-[#b75f45]">The path so far</p>
-            <h1 className="text-[48px] font-semibold leading-[.98] tracking-[-.06em] text-[#24231f] sm:text-[70px]">Experience<span className="text-[#b75f45]">.</span></h1>
-            <p className="mt-5 max-w-2xl text-[16px] leading-7 text-[#656159] sm:text-[18px]">
-              Roles and projects that have shaped how I think, build, and work with people.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 text-[12px] font-medium text-[#777268]">
-              <span className="rounded-full border border-[#d4cdbc] bg-[#f3efe7]/70 px-4 py-2">2 professional roles</span>
-              <span className="rounded-full border border-[#d4cdbc] bg-[#f3efe7]/70 px-4 py-2">3 campus experiences</span>
-            </div>
-          </div>
-        </motion.header>
+          <HeaderChip>{workExperiences.length} professional roles</HeaderChip>
+          <HeaderChip>{campusExperiences.length} campus experiences</HeaderChip>
+        </PageHeader>
 
         <section className="mb-16">
           <div className="mb-7 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">01 · Professional</p>
-              <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Work experience</h2>
+              <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Work experience</h2>
             </div>
-            <span className="hidden text-[12px] text-[#9a9386] sm:block">Learning through people and practice</span>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
             {workExperiences.map((experience, index) => (
@@ -194,10 +185,9 @@ export default function Experience() {
         <section>
           <div className="mb-7 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#b75f45]">02 · Northeastern</p>
-              <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#24231f] sm:text-[38px]">Campus & research</h2>
+              <h2 className="text-[30px] font-semibold tracking-[-.045em] text-[#f3efe7] sm:text-[38px]">Campus & research</h2>
             </div>
-            <ArrowUpRight className="mb-1 hidden text-[#b75f45] sm:block" size={22} />
+            <ArrowUpRight className="mb-1 hidden text-[#d4805f] sm:block" size={22} />
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
             {campusExperiences.map((experience, index) => (
